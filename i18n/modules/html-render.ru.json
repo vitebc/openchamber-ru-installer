@@ -5,6 +5,7 @@
  "chat.htmlRender.untitled": "Страница",
  "chat.htmlRender.downloadFailed": "Не удалось сохранить страницу.",
  "chat.htmlRender.waiting": "Ожидается ваш ответ на странице",
+ "chat.htmlRender.loadingImages": "Загрузка изображений",
  "chat.htmlRender.answered": "Ответ: {summary}",
  "chat.htmlRender.answeredInChat": "Отвечено в чате",
  "chat.htmlRender.chatSentEarlier": "Вы писали в чате до этой страницы",

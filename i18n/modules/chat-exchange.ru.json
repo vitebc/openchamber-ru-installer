@@ -9,13 +9,6 @@
  "chat.exchange.commandFinished": "Фоновая команда завершена",
  "chat.exchange.commandFailed": "Фоновая команда завершилась с ошибкой",
  "chat.exchange.commandStopped": "Фоновая команда остановлена",
- "chat.activityGroup.read": "{count} чтение",
- "chat.activityGroup.reads": "{count} чтений",
- "chat.activityGroup.search": "{count} поиск",
- "chat.activityGroup.searches": "{count} поисков",
- "chat.activityGroup.webCall": "{count} запрос в интернет",
- "chat.activityGroup.webCalls": "{count} запросов в интернет",
- "chat.activityGroup.skill": "{count} навык",
- "chat.activityGroup.skills": "{count} навыков",
- "chat.activityGroup.failed": "{count} с ошибкой"
+ "chat.activityGroup.step": "{count} шаг",
+ "chat.activityGroup.steps": "{count} шагов"
 }

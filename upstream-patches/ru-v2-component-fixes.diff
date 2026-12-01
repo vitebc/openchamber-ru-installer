@@ -1,8 +1,8 @@
 diff --git a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-index f40db60355..e50adffbfb 100644
+index 69e10f30ec..2fe13f2aae 100644
 --- a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
 +++ b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-@@ -272,8 +272,8 @@ export function DesktopHostSwitcherDialog({
+@@ -273,8 +273,8 @@ export function DesktopHostSwitcherDialog({
        ...h,
        url: normalizeHostUrl(h.url) || h.url,
      }));
@@ -13,7 +13,7 @@ index f40db60355..e50adffbfb 100644
  
    React.useEffect(() => {
      return subscribeRuntimeEndpointChanged(() => setRuntimeEndpointEpoch((epoch) => epoch + 1));
-@@ -281,8 +281,14 @@ export function DesktopHostSwitcherDialog({
+@@ -282,8 +282,14 @@ export function DesktopHostSwitcherDialog({
  
    const current = React.useMemo(() => {
      void runtimeEndpointEpoch;
@@ -378,7 +378,7 @@ index 94e76030f6..c60f5f928e 100644
      }
    } finally {
 diff --git a/packages/ui/src/sync/session-ui-store.ts b/packages/ui/src/sync/session-ui-store.ts
-index b171813143..2323c4d094 100644
+index 0da55c556e..91a421a83b 100644
 --- a/packages/ui/src/sync/session-ui-store.ts
 +++ b/packages/ui/src/sync/session-ui-store.ts
 @@ -2188,11 +2188,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({

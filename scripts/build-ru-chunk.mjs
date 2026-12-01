@@ -122,6 +122,10 @@ const required = [
   'settings.openchamber.sessionCost.title',
   'chat.exchange.earlier',
   'chat.uiBlock.strayQuote',
+  // v2.8.2
+  'contextPanel.browser.auth.title',
+  'connection.unavailable.server.title',
+  'diffView.reviewed.unreviewedOnly',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {
