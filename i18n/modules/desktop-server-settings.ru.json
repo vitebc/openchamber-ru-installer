@@ -1,0 +1,11 @@
+{
+ "settings.layout.general.server.title": "Сервер",
+ "settings.layout.general.server.info": "Запускает агентов, терминалы и запланированные задачи. Окна OpenChamber подключаются к нему.",
+ "settings.desktopServer.status.running": "Работает с {time}",
+ "settings.desktopServer.status.restarting": "Перезапуск",
+ "settings.desktopServer.status.notResponding": "Не отвечает",
+ "settings.desktopServer.status.unavailable": "Состояние недоступно",
+ "settings.desktopServer.actions.restartServer": "Перезапустить сервер",
+ "settings.desktopApp.restartPending": "Вступит в силу после перезапуска",
+ "settings.desktopApp.restartNow": "Перезапустить сейчас"
+}

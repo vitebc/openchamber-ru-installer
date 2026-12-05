@@ -126,6 +126,11 @@ const required = [
   'contextPanel.browser.auth.title',
   'connection.unavailable.server.title',
   'diffView.reviewed.unreviewedOnly',
+  // v2.9.0
+  'settings.providers.page.custom.models.prices',
+  'settings.layout.general.server.title',
+  'workflows.panel.webhook.trigger',
+  'settings.themePackage.error.changed',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

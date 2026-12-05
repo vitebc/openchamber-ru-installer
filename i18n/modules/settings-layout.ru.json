@@ -1,4 +1,11 @@
 {
+ "settings.outboundProxy.title": "Исходящий прокси",
+ "settings.outboundProxy.url": "URL прокси",
+ "settings.outboundProxy.help": "Действует для статистики использования OpenChamber, каталогов моделей и навыков, а также проверки обновлений сервера. Очистите URL, чтобы снова использовать окружение, с которым запущен сервер.",
+ "settings.outboundProxy.save": "Сохранить",
+ "settings.outboundProxy.invalid": "Введите URL прокси HTTP или HTTPS без учётных данных и пути.",
+ "settings.outboundProxy.loadFailed": "Не удалось загрузить настройку прокси.",
+ "settings.outboundProxy.saveFailed": "Не удалось сохранить настройку прокси. Попробуйте ещё раз.",
  "settings.layout.general.desktopApp.title": "Настольное приложение",
  "settings.layout.general.quickAccess.title": "Быстрый доступ",
  "settings.layout.general.quickAccess.info": "Горячие клавиши, которые открывают OpenChamber из любого приложения, даже когда он работает в фоне.",

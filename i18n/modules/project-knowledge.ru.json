@@ -18,6 +18,7 @@
  "rightSidebar.contextNotesTodo.plans.newPlaceholder": "Название нового плана",
  "rightSidebar.contextNotesTodo.plans.create": "Создать план",
  "rightSidebar.contextNotesTodo.plans.menu.share": "Переместить в репозиторий",
+ "rightSidebar.contextNotesTodo.toast.loadSharedPlansFailed": "Не удалось прочитать планы в репозитории",
  "rightSidebar.contextNotesTodo.plans.menu.makePersonal": "Переместить в мои планы",
  "rightSidebar.contextNotesTodo.toast.createPlanFailed": "Не удалось создать план",
  "rightSidebar.contextNotesTodo.memory.unseenTitle": "Новое или изменившееся с вашего последнего просмотра: {count}",

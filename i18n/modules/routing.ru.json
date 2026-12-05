@@ -55,6 +55,8 @@
  "settings.routing.model.placeholder": "Выберите модель",
  "settings.routing.model.useFallback": "Резервная модель",
  "chat.chatInput.permissionMode.ask": "Разрешения: спрашивать каждый раз",
+ "chat.chatInput.permissionMode.pluginMissing": "Разрешения: спрашивать каждый раз. «Защита» и «Принимать всё» требуют плагина OpenChamber: «Настройки → Общие → Сервер OpenCode».",
+ "chat.chatInput.permissionMode.remoteOpenCode": "Разрешения: спрашивать каждый раз. «Защита» и «Принимать всё» требуют OpenCode на этом компьютере.",
  "chat.chatInput.permissionMode.safety": "Разрешения: защита, спрашивать только перед рискованными действиями",
  "chat.chatInput.permissionMode.auto": "Разрешения: принимать всё",
  "settings.jevAccess.via": "Решение принимает Jev через {provider}.",

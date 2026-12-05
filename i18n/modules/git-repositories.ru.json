@@ -1,0 +1,20 @@
+{
+ "gitView.repositories.showFilesAria": "Показать файлы {name}",
+ "gitView.repositories.hideFilesAria": "Скрыть файлы {name}",
+ "gitView.repositories.changedFilesSingle": "Изменён {count} файл",
+ "gitView.repositories.changedFilesPlural": "Изменено {count} файлов",
+ "gitView.repositories.noChanges": "Нет изменений",
+ "gitView.repositories.moreWithoutChangesSingle": "Ещё {count} репозиторий без изменений",
+ "gitView.repositories.moreWithoutChangesPlural": "Ещё репозиториев без изменений: {count}",
+ "gitView.repositories.withoutChangesSingle": "{count} репозиторий без изменений",
+ "gitView.repositories.withoutChangesPlural": "Репозиториев без изменений: {count}",
+ "gitView.repositories.couldNotRead": "Не удалось прочитать",
+ "gitView.repositories.searchIncomplete": "Поиск просмотрел не все папки. Возможно, есть ещё репозитории.",
+ "gitView.repositories.searchFailed": "Не удалось поискать другие репозитории",
+ "gitView.repositories.resultIn": "{message} (в {name})",
+ "gitView.repositories.revertFileInDescription": "Локальные изменения в {path} в репозитории {name} будут отброшены.",
+ "gitView.repositories.revertAllIn": "Отменить все изменения в {name}",
+ "gitView.repositories.revertAllInDescriptionSingle": "Отменить изменения в {count} файле в {name}? Это действие нельзя отменить.",
+ "gitView.repositories.revertAllInDescriptionPlural": "Отменить изменения в {count} файлах в {name}? Это действие нельзя отменить.",
+ "gitView.commit.titleInRepository": "Коммит в {name}"
+}

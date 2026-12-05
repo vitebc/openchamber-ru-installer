@@ -1,5 +1,6 @@
 {
  "chat.uiBlock.strayQuote": "Кавычка может закрыть строку раньше времени или отсутствовать: перед кавычкой внутри строки ставьте обратный слэш, как в \\\"",
+ "chat.uiBlock.danglingCall": "У вызова нет закрывающей скобки: пока ( остаётся открытой, строки под ней читаются как её дополнительные аргументы, поэтому добавьте соответствующую ) там, где вызов заканчивается, как в root = Stack([note])",
  "chat.uiBlock.partial": "Не удалось отрисовать часть этого блока.",
  "chat.uiBlock.invalid": "Не удалось отрисовать этот блок.",
  "chat.uiBlock.source": "Источник",
@@ -12,10 +13,13 @@
  "chat.uiBlock.note.placeholder": "Что ещё учесть",
  "chat.uiBlock.note.label": "Комментарий",
  "chat.uiBlock.change": "Изменить",
+ "chat.uiBlock.note.addTo": "Добавить комментарий к {question}",
+ "chat.uiBlock.note.on": "Комментарий к {question}",
  "chat.uiBlock.note.answerOnly": "Ответить только комментарием",
  "chat.uiBlock.progress.ofTotal": "{value} из {max}",
  "chat.uiBlock.chart.changeSince": "{change} с {label}",
  "chat.uiBlock.chart.largest": "Наибольшее",
  "chat.uiBlock.chart.average": "Среднее",
- "chat.uiBlock.chart.total": "Итого"
+ "chat.uiBlock.chart.total": "Итого",
+ "chat.uiBlock.unusedNames": "Определено, но нигде не используется: {names}"
 }

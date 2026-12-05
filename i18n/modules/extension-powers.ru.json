@@ -28,6 +28,8 @@
  "settings.extensions.capability.links.open.phone": "На компьютере клик открывает выбранное в этом расширении. На телефоне это расширение не открывается, поэтому там ссылки открываются как обычно.",
  "settings.extensions.capability.links.attach": "Клик прикрепляет выбранное к вашему сообщению.",
  "settings.extensions.capability.marks": "Показывать отметки в боковой панели",
+ "settings.extensions.capability.providerAccounts": "Переключать учётные записи провайдеров",
+ "settings.extensions.capability.providerAccounts.detail": "Показывает сохранённые учётные записи всех подключённых провайдеров моделей и может менять учётную запись, которую использует OpenChamber. Ключи и токены не передаются.",
  "settings.extensions.capability.marks.detail": "Небольшие значки с подсказками на сессиях и ворктреях, о которых расширение упоминает.",
  "settings.extensions.capability.marks.panel": "Клик открывает его панель.",
  "settings.extensions.capability.marks.link": "Клик открывает ссылку, к которой он ведёт.",
