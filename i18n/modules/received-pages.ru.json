@@ -33,6 +33,7 @@
  "chat.sharedPage.list.loading": "Загрузка общих страниц",
  "chat.sharedPage.list.loadFailed": "Не удалось загрузить общие страницы.",
  "chat.sharedPage.list.empty": "С вами пока никто не делился страницами.",
+ "chat.sharedPage.list.receivedCaption": "С вами поделились",
  "contextPanel.mode.pages": "Общие страницы",
- "contextRail.surface.pages.description": "Страницы, которыми с вами поделились по ссылке"
+ "contextRail.surface.pages.description": "Страницы, которыми вы поделились и которые ждут ответа, а также страницы, которыми поделились с вами."
 }

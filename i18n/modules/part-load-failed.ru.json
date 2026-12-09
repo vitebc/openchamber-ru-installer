@@ -1,0 +1,5 @@
+{
+ "partLoadFailed.title": "Не удалось загрузить часть OpenChamber",
+ "partLoadFailed.description": "Сохраните работу, затем перезагрузите.",
+ "partLoadFailed.reload": "Перезагрузить"
+}

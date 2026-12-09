@@ -131,6 +131,10 @@ const required = [
   'settings.layout.general.server.title',
   'workflows.panel.webhook.trigger',
   'settings.themePackage.error.changed',
+  // v2.9.1
+  'partLoadFailed.title',
+  'settings.projects.repository.sharedTitle',
+  'usageStats.history.title',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

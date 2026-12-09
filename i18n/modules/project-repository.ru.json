@@ -1,0 +1,4 @@
+{
+ "settings.projects.repository.sharedTitle": "Общее с другими копиями",
+ "settings.projects.repository.shared": "Заметки, задачи, планы, память, настройка проекта и переменные окружения здесь общие с {projects}: это копии одного репозитория."
+}

@@ -189,6 +189,8 @@ patchFile('bootstrap.ts', (src, onFail) => {
   startingDevServer: (hostLabel) => \`Запуск dev-сервера webview (\${hostLabel})...\`,
   waitingDevServer: (hostLabel, attempt) => \`Ожидание dev-сервера webview (\${hostLabel})... попытка \${attempt}\`,
   loadingData: (providersText, agentsText) => \`Загрузка данных (\${providersText}, \${agentsText})…\`,
+  startupLoadFailed: 'OpenChamber не загрузился',
+  reload: 'Перезагрузить',
 };
 
 export const getBootstrapMessages = (locale: Locale): BootstrapMessages => {`;
@@ -328,7 +330,7 @@ function moduleBlockKeys(src, locale) {
   for (const k of enKeys) {
     if (!ruKeys.has(k)) gaps.push(`dict: ${k}`);
   }
-  const MODULE_FILES = ['linear-issue-picker', 'linear-panel', 'routing', 'plugin-panel', 'surface-panel', 'file-artifacts', 'usage-stats', 'websearch', 'first-party-integrations', 'guest-integrations', 'extensions.settings', 'isolated-spaces', 'providers', 'mcp-grid', 'plugins-grid', 'third-party-integrations', 'extension-catalog', 'reference-picker', 'session-menu-hints', 'environment', 'source-board', 'html-render', 'project-actions', 'project-knowledge', 'file-content-search', 'git-identity-editor', 'integrations-catalog', 'settings-layout', 'change-review', 'diff-find', 'file-editor-aids', 'overview', 'session-notices', 'session-warming', 'stacks', 'autocomplete-scope', 'guest-status-view', 'heap-snapshot', 'markdown-github', 'repository-discussions', 'session-references', 'sidebar-work', 'workflows', 'worktree-archive', 'console-budgets', 'document-toolbar', 'image-tool', 'snippets', 'agent-status', 'compaction-settings', 'secret-request', 'sidebar-sections', 'ui-blocks', 'update-dialog-canary', 'pr-review', 'extension-powers', 'openchamber-tool-output', 'opencode-tool-output', 'selection-approval', 'tooltips-chat', 'tooltips-diff', 'tooltips-files', 'tooltips-git', 'tooltips-panel', 'tooltips-terminal-browser', 'tooltips-tracker', 'tooltips-walkthrough', 'tooltips-workspace', 'usage-tool', 'about-release-notes', 'markdown-outline', 'memory-dreaming', 'omni-search', 'openchamber-tools-layout', 'settings-hints', 'update-check-errors', 'android-widgets', 'questions-in-chat', 'received-pages', 'share-pages', 'connection-heartbeat', 'mobile-app-settings', 'operator-children', 'subagents', 'lead', 'external-opencode-plugin', 'chat-exchange', 'context-window', 'integrate-conflict', 'session-cost', 'update-idle', 'browser-auth', 'connection-unavailable', 'diff-reviewed', 'custom-provider-prices', 'desktop-server-settings', 'enterprise-agent-policy', 'git-repositories', 'opencode-proxy', 'theme-package', 'workflow-webhooks', 'workflows-panel'];
+  const MODULE_FILES = ['linear-issue-picker', 'linear-panel', 'routing', 'plugin-panel', 'surface-panel', 'file-artifacts', 'usage-stats', 'websearch', 'first-party-integrations', 'guest-integrations', 'extensions.settings', 'isolated-spaces', 'providers', 'mcp-grid', 'plugins-grid', 'third-party-integrations', 'extension-catalog', 'reference-picker', 'session-menu-hints', 'environment', 'source-board', 'html-render', 'project-actions', 'project-knowledge', 'file-content-search', 'git-identity-editor', 'integrations-catalog', 'settings-layout', 'change-review', 'diff-find', 'file-editor-aids', 'overview', 'session-notices', 'session-warming', 'stacks', 'autocomplete-scope', 'guest-status-view', 'heap-snapshot', 'markdown-github', 'repository-discussions', 'session-references', 'sidebar-work', 'workflows', 'worktree-archive', 'console-budgets', 'document-toolbar', 'image-tool', 'snippets', 'agent-status', 'compaction-settings', 'secret-request', 'sidebar-sections', 'ui-blocks', 'update-dialog-canary', 'pr-review', 'extension-powers', 'openchamber-tool-output', 'opencode-tool-output', 'selection-approval', 'tooltips-chat', 'tooltips-diff', 'tooltips-files', 'tooltips-git', 'tooltips-panel', 'tooltips-terminal-browser', 'tooltips-tracker', 'tooltips-walkthrough', 'tooltips-workspace', 'usage-tool', 'about-release-notes', 'markdown-outline', 'memory-dreaming', 'omni-search', 'openchamber-tools-layout', 'settings-hints', 'update-check-errors', 'android-widgets', 'questions-in-chat', 'received-pages', 'share-pages', 'connection-heartbeat', 'mobile-app-settings', 'operator-children', 'subagents', 'lead', 'external-opencode-plugin', 'chat-exchange', 'context-window', 'integrate-conflict', 'session-cost', 'update-idle', 'browser-auth', 'connection-unavailable', 'diff-reviewed', 'custom-provider-prices', 'desktop-server-settings', 'enterprise-agent-policy', 'git-repositories', 'opencode-proxy', 'theme-package', 'workflow-webhooks', 'workflows-panel', 'part-load-failed', 'project-repository', 'usage-history'];
   for (const mod of MODULE_FILES) {
     const dataFile = path.join(INSTALLER_ROOT, 'i18n', 'modules', `${mod}.ru.json`);
     if (!fs.existsSync(dataFile)) {
@@ -477,6 +479,9 @@ const RUSSIAN_PER_LOCALE = {
     'theme-package': 'themePackageI18n',
     'workflow-webhooks': 'workflowWebhooksI18n',
     'workflows-panel': 'workflowsPanelI18n',
+    'part-load-failed': 'partLoadFailedI18n',
+    'project-repository': 'projectRepositoryI18n',
+    'usage-history': 'usageHistoryI18n',
   };
   const MESSAGES = path.join(I18N, 'messages');
   for (const mod of Object.keys(MODULES)) {

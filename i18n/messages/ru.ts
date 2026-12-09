@@ -20,6 +20,7 @@ import { updateDialogCanaryI18n } from './update-dialog-canary.i18n'; import { u
 import { aboutReleaseNotesI18n } from './about-release-notes.i18n';
 import { themePackageI18n } from './theme-package.i18n';
 import { connectionUnavailableI18n } from './connection-unavailable.i18n';
+import { partLoadFailedI18n } from './part-load-failed.i18n';
 import { updateCheckErrorsI18n } from './update-check-errors.i18n';
 import { secretRequestI18n } from './secret-request.i18n';
 import { questionsInChatI18n } from './questions-in-chat.i18n';
@@ -63,6 +64,7 @@ import { changeReviewI18n } from './change-review.i18n';
 import { projectActionsI18n } from './project-actions.i18n';
 import { gitIdentityEditorI18n } from './git-identity-editor.i18n';
 import { environmentI18n } from './environment.i18n';
+import { projectRepositoryI18n } from './project-repository.i18n';
 import { providersI18n } from './providers.i18n';
 import { mcpGridI18n } from './mcp-grid.i18n';
 import { pluginsGridI18n } from './plugins-grid.i18n';
@@ -71,6 +73,7 @@ import { diffFindI18n } from './diff-find.i18n';
 import { diffReviewedI18n } from './diff-reviewed.i18n';
 import { gitRepositoriesI18n } from './git-repositories.i18n';
 import { contextWindowI18n } from './context-window.i18n';
+import { usageHistoryI18n } from './usage-history.i18n';
 import { markdownOutlineI18n } from './markdown-outline.i18n';
 import { markdownGithubI18n } from './markdown-github.i18n';
 import { autocompleteScopeI18n } from './autocomplete-scope.i18n';
@@ -233,6 +236,7 @@ export const dict: Record<I18nKey, string> = {
   ...aboutReleaseNotesI18n.ru,
   ...themePackageI18n.ru,
   ...connectionUnavailableI18n.ru,
+  ...partLoadFailedI18n.ru,
   ...updateCheckErrorsI18n.ru,
   ...secretRequestI18n.ru,
   ...questionsInChatI18n.ru,
@@ -275,6 +279,7 @@ export const dict: Record<I18nKey, string> = {
   ...projectActionsI18n.ru,
   ...gitIdentityEditorI18n.ru,
   ...environmentI18n.ru,
+  ...projectRepositoryI18n.ru,
   ...providersI18n.ru,
   ...mcpGridI18n.ru,
   ...pluginsGridI18n.ru,
@@ -283,6 +288,7 @@ export const dict: Record<I18nKey, string> = {
   ...diffReviewedI18n['ru'],
   ...gitRepositoriesI18n['ru'],
   ...contextWindowI18n['ru'],
+  ...usageHistoryI18n['ru'],
   ...markdownOutlineI18n['ru'],
   ...markdownGithubI18n['ru'],
   ...autocompleteScopeI18n['ru'],
@@ -1982,6 +1988,7 @@ export const dict: Record<I18nKey, string> = {
   'planView.actions.implement': 'Реализовать',
   'planView.actions.sendToNewSession': 'Отправить в новую сессию',
   'planView.actions.sendToNewWorktreeSession': 'Отправить в новую сессию worktree',
+  'planView.actions.runOnSeveralModels': 'Запустить на нескольких моделях',
   'planView.actions.copyPlanContents': 'Копировать содержимое плана',
   'planView.state.loading': 'Загрузка...',
   'diffView.binary.unavailable': 'Содержимое этого файла невозможно просмотреть.',
@@ -2257,6 +2264,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.goal.dialog.evaluationModelLabel': 'Модель оценки',
   'chat.goal.status.active': 'Активна',
   'chat.goal.status.evaluating': 'Оценка…',
+  'chat.goal.status.waitingForSubagents': 'Ожидание субагентов…',
   'chat.goal.status.paused': 'Приостановлена',
   'chat.goal.status.blocked': 'Заблокирована',
   'chat.goal.status.budgetLimited': 'Бюджет исчерпан',
@@ -3560,6 +3568,8 @@ export const dict: Record<I18nKey, string> = {
   'updateDialog.status.waitingForServer': 'Ожидание сервера…',
   'updateDialog.status.autoReloadHint': 'Страница перезагрузится автоматически по завершении обновления.',
   'updateDialog.fallback.updateViaTerminal': 'Или обновитесь через терминал:',
+  'updateDialog.fallback.runAsRoot': 'Запустите на сервере от имени root:',
+  'updateDialog.error.npmPermissionDenied': 'Не удалось записать в {directory}.',
   'updateDialog.desktopHostInstall': 'Доступен OpenChamber {version}. Обновите его на компьютере, где он запущен.',
   'updateDialog.openCodeTooOld': 'OpenChamber {version} требует OpenCode {required}. На этом сервере установлен {current}. Сначала обновите OpenCode.',
   'updateDialog.actions.copyCommand': 'Копировать команду',

@@ -1,8 +1,8 @@
 diff --git a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-index 69e10f30ec..2fe13f2aae 100644
+index 6fe67c47c9..7658078255 100644
 --- a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
 +++ b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-@@ -273,8 +273,8 @@ export function DesktopHostSwitcherDialog({
+@@ -271,8 +271,8 @@ export function DesktopHostSwitcherDialog({
        ...h,
        url: normalizeHostUrl(h.url) || h.url,
      }));
@@ -13,7 +13,7 @@ index 69e10f30ec..2fe13f2aae 100644
  
    React.useEffect(() => {
      return subscribeRuntimeEndpointChanged(() => setRuntimeEndpointEpoch((epoch) => epoch + 1));
-@@ -282,8 +282,14 @@ export function DesktopHostSwitcherDialog({
+@@ -280,8 +280,14 @@ export function DesktopHostSwitcherDialog({
  
    const current = React.useMemo(() => {
      void runtimeEndpointEpoch;
@@ -378,7 +378,7 @@ index 94e76030f6..c60f5f928e 100644
      }
    } finally {
 diff --git a/packages/ui/src/sync/session-ui-store.ts b/packages/ui/src/sync/session-ui-store.ts
-index 32ea7e5bbc..104ab9c0dd 100644
+index be2714d2fa..76364cb3e9 100644
 --- a/packages/ui/src/sync/session-ui-store.ts
 +++ b/packages/ui/src/sync/session-ui-store.ts
 @@ -2178,11 +2178,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
@@ -448,10 +448,10 @@ index 659b4e8d4a..77504c8e02 100644
          revealWaitingPage(sessionID)
          openSessionFromToast(sessionID, directory)
 diff --git a/packages/vscode/src/webviewHtml.ts b/packages/vscode/src/webviewHtml.ts
-index 8a8c436d2b..44b9155dba 100644
+index ac3ff9dfc3..b1fc4d1286 100644
 --- a/packages/vscode/src/webviewHtml.ts
 +++ b/packages/vscode/src/webviewHtml.ts
-@@ -229,6 +229,8 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
+@@ -241,6 +241,8 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
          locale = 'fr';
        } else if (detected.indexOf('tr') === 0) {
          locale = 'tr';
@@ -460,7 +460,7 @@ index 8a8c436d2b..44b9155dba 100644
        }
  
        if (locale === 'fr') {
-@@ -253,6 +255,17 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
+@@ -265,6 +267,17 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
            cliNotFound: 'OpenCode CLI bulunamadı. Lütfen önce kurun.',
          };
        }

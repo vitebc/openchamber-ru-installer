@@ -16,5 +16,7 @@
  "gitView.repositories.revertAllIn": "Отменить все изменения в {name}",
  "gitView.repositories.revertAllInDescriptionSingle": "Отменить изменения в {count} файле в {name}? Это действие нельзя отменить.",
  "gitView.repositories.revertAllInDescriptionPlural": "Отменить изменения в {count} файлах в {name}? Это действие нельзя отменить.",
+ "gitView.repositories.showAllRepositories": "Показать все репозитории",
+ "gitView.repositories.stageAllIn": "Проиндексировать все изменения в {name}",
  "gitView.commit.titleInRepository": "Коммит в {name}"
 }
