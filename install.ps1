@@ -37,7 +37,8 @@ function Find-Assets {
     "$PWD\node_modules\@openchamber\web\dist\assets",
     "$PWD\node_modules\openchamber\dist\assets"
   )
-  $npmRoot = & npm root -g 2>$null
+  $npmRoot = $null
+  try { $npmRoot = & npm root -g 2>$null } catch { $npmRoot = $null }
   if ($npmRoot) {
     $paths += "$npmRoot\@openchamber\web\dist\assets"
     $paths += "$npmRoot\openchamber\dist\assets"
@@ -50,7 +51,11 @@ function Find-Assets {
     }
   }
   foreach ($p in $paths) {
-    if ((Test-Path $p) -and (Get-ChildItem "$p\useAppFontEffects-*.js" -ErrorAction SilentlyContinue)) {
+    if ((Test-Path $p) -and (
+      (Get-ChildItem "$p\useAppFontEffects-*.js" -ErrorAction SilentlyContinue) -or
+      (Get-ChildItem "$p\katex.min-*.js" -ErrorAction SilentlyContinue) -or
+      (Get-ChildItem "$p\index-*.js" -ErrorAction SilentlyContinue)
+    )) {
       return $p
     }
   }
