@@ -39,6 +39,11 @@ const RUSSIAN_PER_LOCALE = {
   uk: 'Російська',
   'zh-CN': '俄语',
   'zh-TW': '俄語',
+  ar: 'الروسية',
+  he: 'רוסית',
+  nl: 'Russisch',
+  it: 'Russo',
+  gl: 'Ruso',
 };
 
 function log(msg) {
@@ -229,7 +234,7 @@ function patchEasterEggLoaders(assetsDir) {
 }
 
 function patchLocales(assetsDir) {
-  const localeRe = /^(en|de|es|fr|ja|ko|pl|pt-BR|tr|uk|zh-CN|zh-TW)-[^/]+\.js$/;
+  const localeRe = /^(en|de|es|fr|it|gl|ja|ko|nl|pl|pt-BR|tr|uk|ar|he|zh-CN|zh-TW)-[^/]+\.js$/;
   const names = fs.readdirSync(assetsDir).filter((n) => localeRe.test(n));
   for (const name of names) {
     const locale = name.replace(/^([a-z]{2}(-[A-Z]{2})?)-.*\.js$/, '$1');

@@ -85,7 +85,7 @@ for (const f of fs.readdirSync(dir)) {
 if (easterChecked === 0) fail('easter-egg loader not found');
 console.log(`[verify] ok: easter-egg loader guarded in ${easterChecked} chunk(s)`);
 
-const localeRe = /^(en|de|es|fr|ja|ko|pl|pt-BR|tr|uk|zh-CN|zh-TW)-[^/]+\.js$/;
+const localeRe = /^(en|de|es|fr|it|gl|ja|ko|nl|pl|pt-BR|tr|uk|ar|he|zh-CN|zh-TW)-[^/]+\.js$/;
 let locales = 0;
 let skipped = 0;
 for (const f of fs.readdirSync(dir)) {

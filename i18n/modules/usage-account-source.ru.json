@@ -1,0 +1,4 @@
+{
+ "chat.workStatus.usageSource.readFrom": "Данные из {source}.",
+ "chat.workStatus.usageSource.unknownAccount": "Данные из {source}. Аккаунт неизвестен."
+}

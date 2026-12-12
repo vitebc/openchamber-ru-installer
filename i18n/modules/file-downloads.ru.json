@@ -1,0 +1,18 @@
+{
+ "fileDownloads.toast.savingTitle": "Сохранение {name}",
+ "fileDownloads.toast.queuedTitle": "Ожидание сохранения {name}",
+ "fileDownloads.toast.queuedDescription": "Начнётся, как только завершится текущее сохранение",
+ "fileDownloads.toast.starting": "Запуск скачивания",
+ "fileDownloads.toast.progressKnown": "{received} из {total} ({percent}%)",
+ "fileDownloads.toast.progressUnknown": "Скачано {received}",
+ "fileDownloads.toast.savedTitle": "Сохранено {name}",
+ "fileDownloads.toast.failedTitle": "Не удалось сохранить {name}",
+ "fileDownloads.toast.interrupted": "Скачивание остановилось на {received} из {total}",
+ "fileDownloads.toast.interruptedUnknown": "Скачивание остановилось на {received}",
+ "fileDownloads.toast.noSpace": "Недостаточно места на диске",
+ "fileDownloads.toast.permissionDenied": "Нет разрешения на выбранную папку",
+ "fileDownloads.toast.httpError": "Сервер вернул {status}",
+ "fileDownloads.toast.actionCancel": "Отмена",
+ "fileDownloads.toast.actionRetry": "Повторить",
+ "fileDownloads.toast.actionShowInFolder": "Показать в папке"
+}

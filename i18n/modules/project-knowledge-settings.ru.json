@@ -1,0 +1,7 @@
+{
+ "settings.extensions.capability.knowledge": "Читать планы и задачи проекта",
+ "settings.extensions.capability.knowledge.detail": "Видеть планы и задачи в знаниях проекта для каждого добавленного проекта, включая личные планы, и открывать планы. Заметки и память агентов остаются приватными. Изменить ничего нельзя.",
+ "settings.openchamber.tools.field.agentKnowledgeTool": "Инструмент знаний проекта",
+ "settings.openchamber.tools.field.agentKnowledgeToolAria": "Инструмент знаний проекта",
+ "settings.openchamber.tools.field.agentKnowledgeToolSummary": "Разрешить агентам читать и обновлять заметки, задачи и планы проекта."
+}

@@ -135,6 +135,11 @@ const required = [
   'partLoadFailed.title',
   'settings.projects.repository.sharedTitle',
   'usageStats.history.title',
+  // v2.10.0
+  'settings.account.storage.link.check',
+  'machineWork.move.waitingSharedPage',
+  'chat.mcpApp.title',
+  'fileDownloads.toast.savingTitle',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

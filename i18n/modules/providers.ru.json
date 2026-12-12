@@ -20,7 +20,7 @@
  "settings.providers.remove.action": "Удалить",
  "settings.providers.remove.hint": "Удалить этого провайдера из конфигурации OpenCode вместе с сохранёнными API-ключами и входами.",
  "settings.providers.remove.confirm.title": "Удалить {provider}?",
- "settings.providers.remove.confirm.message": "Его запись будет удалена из:\\n{files}\\n\\nСохранённые API-ключи и входы тоже будут удалены. Чтобы использовать его снова, добавьте его заново.",
+ "settings.providers.remove.confirm.message": "Его запись будет удалена из:\n{files}\n\nСохранённые API-ключи и входы тоже будут удалены. Чтобы использовать его снова, добавьте его заново.",
  "settings.providers.remove.confirm.action": "Удалить",
  "settings.providers.remove.toast.removed": "{provider} удалён",
  "settings.providers.remove.toast.failed": "Не удалось удалить {provider}",

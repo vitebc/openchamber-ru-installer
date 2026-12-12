@@ -19,7 +19,17 @@
  "chat.sessionNotice.pullRequest.activityNames": "Новый комментарий или ревью от {names}",
  "chat.sessionNotice.pullRequest.queueRemoved": "Убран из очереди мержа",
  "chat.sessionNotice.pullRequest.queueRemovedWithReason": "Убран из очереди мержа: {reason}",
+ "chat.sessionNotice.pullRequest.unreadable": "Не удаётся прочитать уже 30 минут",
  "chat.sessionNotice.pageAnswer.answered": "Ответ на {title}: {summary}",
  "chat.sessionNotice.pageAnswer.declined": "Вы отклонили {title}",
- "chat.sessionNotice.pageAnswer.notDrawn": "Не удалось отобразить {title}"
+ "chat.sessionNotice.pageAnswer.notDrawn": "Не удалось отобразить {title}",
+ "chat.sessionNotice.codemode.completed": "Скрипт завершён",
+ "chat.sessionNotice.codemode.completedExit": "Скрипт завершён (код выхода {code})",
+ "chat.sessionNotice.codemode.completedSignal": "Скрипт завершён ({signal})",
+ "chat.sessionNotice.codemode.completedKilled": "Скрипт завершён (команда прервана)",
+ "chat.sessionNotice.codemode.failed": "Скрипт завершился с ошибкой",
+ "chat.sessionNotice.codemode.stopped": "Скрипт остановлен",
+ "chat.sessionNotice.codemode.signal": "Сигнал: {signal}",
+ "chat.sessionNotice.codemode.killed": "Прервано: {reason}",
+ "chat.sessionNotice.codemode.fullOutput": "Полный вывод: {path}"
 }

@@ -36,7 +36,7 @@
  "chat.sharePage.resent": "Новая ссылка для {label} готова: скопируйте её и PIN-код, чтобы отправить.",
  "chat.sharePage.dismiss": "Больше не ждать",
  "chat.sharePage.dismissFailed": "Не удалось убрать из списка.",
- "chat.sharePage.waiting.caption": "Ожидание ответов",
+ "chat.sharePage.waiting.caption": "Ожидание",
  "chat.sharePage.waiting.openChat": "Открыть чат",
  "chat.sharePage.waiting.sentAt": "Отправлено в {time}",
  "chat.sharePage.waiting.sentOn": "Отправлено {date}",

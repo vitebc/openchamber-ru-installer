@@ -1,6 +1,7 @@
 import type { I18nKey } from './en';
 import { settingsDict } from './ru.settings';
 import { linearIssuePickerI18n } from './linear-issue-picker.i18n';
+import { machineWorkI18n } from './machine-work.i18n';
 import { referencePickerI18n } from './reference-picker.i18n';
 import { repositoryDiscussionsI18n } from './repository-discussions.i18n';
 import { sessionMenuHintsI18n } from './session-menu-hints.i18n';
@@ -11,18 +12,22 @@ import { pluginPanelI18n } from './plugin-panel.i18n';
 import { surfacePanelI18n } from './surface-panel.i18n';
 import { fileArtifactsI18n } from './file-artifacts.i18n';
 import { fileContentSearchI18n } from './file-content-search.i18n';
+import { fileDownloadsI18n } from './file-downloads.i18n';
 import { fileEditorAidsI18n } from './file-editor-aids.i18n';
 import { htmlRenderI18n } from './html-render.i18n';
+import { mcpAppsI18n } from './mcp-apps.i18n';
 import { browserAuthI18n } from './browser-auth.i18n';
+import { accountLoginI18n } from './account-login.i18n';
 import { documentToolbarI18n } from './document-toolbar.i18n';
 import { uiBlocksI18n } from './ui-blocks.i18n';
-import { updateDialogCanaryI18n } from './update-dialog-canary.i18n'; import { updateIdleI18n } from './update-idle.i18n';
+import { updateDialogCanaryI18n } from './update-dialog-canary.i18n'; import { updateIdleI18n } from './update-idle.i18n'; import { connectLinkHeadersI18n } from './connect-link-headers.i18n'; import { machineUpdateI18n } from './machine-update.i18n';
 import { aboutReleaseNotesI18n } from './about-release-notes.i18n';
 import { themePackageI18n } from './theme-package.i18n';
 import { connectionUnavailableI18n } from './connection-unavailable.i18n';
 import { partLoadFailedI18n } from './part-load-failed.i18n';
 import { updateCheckErrorsI18n } from './update-check-errors.i18n';
 import { secretRequestI18n } from './secret-request.i18n';
+import { folderGoneI18n } from './folder-gone.i18n';
 import { questionsInChatI18n } from './questions-in-chat.i18n';
 import { sessionNoticesI18n } from './session-notices.i18n';
 import { settingsHintsI18n } from './settings-hints.i18n';
@@ -31,13 +36,17 @@ import { webSearchI18n } from './websearch.i18n';
 import { sessionWarmingI18n } from './session-warming.i18n';
 import { sessionCostI18n } from './session-cost.i18n';
 import { connectionHeartbeatI18n } from './connection-heartbeat.i18n';
+import { machineUsageI18n } from './machine-usage.i18n';
 import { openCodeProxyI18n } from './opencode-proxy.i18n';
+import { workStatusAccountsI18n } from './work-status-accounts.i18n';
 import { compactionSettingsI18n } from './compaction-settings.i18n';
+import { usageAccountSourceI18n } from './usage-account-source.i18n';
 import { heapSnapshotI18n } from './heap-snapshot.i18n';
 import { consoleBudgetsI18n } from './console-budgets.i18n';
 import { imageToolI18n } from './image-tool.i18n';
 import { sharePagesI18n } from './share-pages.i18n';
 import { receivedPagesI18n } from './received-pages.i18n';
+import { accountPagesI18n } from './account-pages.i18n';
 import { memoryDreamingI18n } from './memory-dreaming.i18n';
 import { usageToolI18n } from './usage-tool.i18n';
 import { externalOpenCodePluginI18n } from './external-opencode-plugin.i18n';
@@ -50,10 +59,15 @@ import { androidWidgetsI18n } from './android-widgets.i18n';
 import { selectionApprovalI18n } from './selection-approval.i18n';
 import { snippetsI18n } from './snippets.i18n';
 import { sidebarWorkI18n } from './sidebar-work.i18n';
+import { machinesInWindowI18n } from './machines-in-window.i18n';
+import { machineDelegationI18n } from './machine-delegation.i18n';
+import { machineSatellitesI18n } from './machine-satellites.i18n';
+import { machinesUnifiedI18n } from './machines-unified.i18n';
 import { sidebarSectionsI18n } from './sidebar-sections.i18n';
 import { worktreeArchiveI18n } from './worktree-archive.i18n';
 import { operatorChildrenI18n } from './operator-children.i18n';
 import { leadI18n } from './lead.i18n';
+import { syncedItemsI18n } from './synced-items.i18n';
 import { omniSearchI18n } from './omni-search.i18n';
 import { overviewI18n } from './overview.i18n';
 import { isolatedSpacesI18n } from './isolated-spaces.i18n';
@@ -96,6 +110,12 @@ import { tooltipsPanelI18n } from './tooltips-panel.i18n';
 import { tooltipsChatI18n } from './tooltips-chat.i18n';
 
 export const dict: Record<I18nKey, string> = {
+  'agents.builtin.build': 'Разработка',
+  'agents.builtin.plan': 'Планирование',
+  'agents.builtin.general': 'Универсальный',
+  'agents.builtin.explore': 'Исследование',
+  'settings.appearance.font.system': 'Системный шрифт',
+  'settings.appearance.font.systemMono': 'Системный моноширинный шрифт',
   'quota.family.zen': 'Модели Zen',
   'quota.value.requests': 'Запросы: {count}',
   'quota.value.spent': 'Потрачено {spent}',
@@ -217,6 +237,7 @@ export const dict: Record<I18nKey, string> = {
   'gitView.publish.cancelled': 'Отправка отменена. Ничего не отправлено.',
   'gitView.publish.succeeded': 'Отправлено',
   ...linearIssuePickerI18n.ru,
+  ...machineWorkI18n.ru,
   ...referencePickerI18n.ru,
   ...repositoryDiscussionsI18n.ru,
   ...sessionMenuHintsI18n.ru,
@@ -227,18 +248,22 @@ export const dict: Record<I18nKey, string> = {
   ...surfacePanelI18n.ru,
   ...fileArtifactsI18n.ru,
   ...fileContentSearchI18n.ru,
+  ...fileDownloadsI18n.ru,
   ...fileEditorAidsI18n.ru,
   ...htmlRenderI18n.ru,
+  ...mcpAppsI18n.ru,
   ...browserAuthI18n.ru,
+  ...accountLoginI18n.ru,
   ...documentToolbarI18n.ru,
   ...uiBlocksI18n.ru,
-  ...updateDialogCanaryI18n.ru, ...updateIdleI18n.ru,
+  ...updateDialogCanaryI18n.ru, ...updateIdleI18n.ru, ...connectLinkHeadersI18n.ru, ...machineUpdateI18n.ru,
   ...aboutReleaseNotesI18n.ru,
   ...themePackageI18n.ru,
   ...connectionUnavailableI18n.ru,
   ...partLoadFailedI18n.ru,
   ...updateCheckErrorsI18n.ru,
   ...secretRequestI18n.ru,
+  ...folderGoneI18n.ru,
   ...questionsInChatI18n.ru,
   ...sessionNoticesI18n.ru,
   ...settingsHintsI18n.ru,
@@ -247,13 +272,17 @@ export const dict: Record<I18nKey, string> = {
   ...sessionWarmingI18n.ru,
   ...sessionCostI18n.ru,
   ...connectionHeartbeatI18n.ru,
+  ...machineUsageI18n.ru,
   ...openCodeProxyI18n.ru,
+  ...workStatusAccountsI18n.ru,
   ...compactionSettingsI18n.ru,
+  ...usageAccountSourceI18n.ru,
   ...heapSnapshotI18n.ru,
   ...consoleBudgetsI18n.ru,
   ...imageToolI18n.ru,
   ...sharePagesI18n.ru,
   ...receivedPagesI18n.ru,
+  ...accountPagesI18n.ru,
   ...memoryDreamingI18n.ru,
   ...usageToolI18n.ru,
   ...externalOpenCodePluginI18n.ru,
@@ -265,10 +294,15 @@ export const dict: Record<I18nKey, string> = {
   ...androidWidgetsI18n.ru,
   ...snippetsI18n.ru,
   ...sidebarWorkI18n.ru,
+  ...machinesInWindowI18n.ru,
+  ...machineDelegationI18n.ru,
+  ...machineSatellitesI18n.ru,
+  ...machinesUnifiedI18n.ru,
   ...sidebarSectionsI18n.ru,
   ...worktreeArchiveI18n.ru,
   ...operatorChildrenI18n.ru,
   ...leadI18n.ru,
+  ...syncedItemsI18n.ru,
   ...omniSearchI18n.ru,
   ...overviewI18n.ru,
   ...isolatedSpacesI18n.ru,
@@ -364,7 +398,9 @@ export const dict: Record<I18nKey, string> = {
   'common.language.turkish': 'Турецкий',
   'common.language.arabic': 'Арабский',
   'common.language.hebrew': 'Иврит',
+  'common.language.italian': 'Итальянский',
   'common.language.dutch': 'Нидерландский',
+  'common.language.galician': 'Галисийский',
   'common.revealPath.finder': 'Показать в Finder',
   'common.revealPath.fileExplorer': 'Открыть в Проводнике',
   'common.revealPath.fileManager': 'Открыть в файловом менеджере',
@@ -396,9 +432,9 @@ export const dict: Record<I18nKey, string> = {
   'mobile.connect.notice.unreachable': 'Не удалось соединиться с {label}. Проверьте, что сервер запущен.',
   'mobile.connect.notice.relayLimit': 'Relay отклонил подключение к {label}: слишком много устройств или переподключений. Закройте OpenChamber на другом устройстве или подождите минуту, затем нажмите {label}, чтобы попробовать снова.',
   'mobile.connect.notice.authExpired': 'Доступ к {label} истёк или был отозван. Войдите снова.',
-  'mobile.connect.recovery.description': 'Не удалось подключиться к сохранённому серверу. Проверьте, что он запущен, или выберите другой экземпляр.',
+  'mobile.connect.recovery.description': 'Не удалось подключиться к сохранённому серверу. Проверьте, что он запущен, или выберите другую машину.',
   'mobile.connect.scanQr': 'Сканировать QR-код',
-  'mobile.connect.welcome.scanHint': 'На компьютере откройте «Добавить устройство», чтобы показать QR-код, затем отсканируйте его здесь.',
+  'mobile.connect.welcome.scanHint': 'На компьютере откройте «{computer}» и выберите «{phone}». Создайте QR-код и отсканируйте его здесь.',
   'mobile.connect.advanced': 'Дополнительно',
   'mobile.connect.manual.toggle': 'Подключиться по адресу',
   'mobile.connect.scan.permissionDenied': 'Доступ к камере отключен. Включите его в настройках, чтобы сканировать QR-код.',
@@ -407,7 +443,6 @@ export const dict: Record<I18nKey, string> = {
   'mobile.connect.scan.unsupported': 'Сканирование QR-кода доступно только в установленном мобильном приложении.',
   'mobile.connect.firstRun.title': 'Ваши агенты, где бы вы ни были.',
   'mobile.connect.firstRun.description': 'Подключитесь к OpenChamber, запущенному на вашем компьютере.',
-  'mobile.connect.firstRun.scanHint': 'Из «Добавить устройство»',
   'mobile.connect.firstRun.addressHint': 'URL и токен',
   'mobile.connect.lastConnected': 'Последнее подключение',
   'mobile.connect.saved.other': 'Другие',
@@ -420,16 +455,16 @@ export const dict: Record<I18nKey, string> = {
   'mobile.connect.error.relayLimit': 'Relay отклонил подключение: слишком много устройств или переподключений. Закройте OpenChamber на другом устройстве или подождите минуту и попробуйте снова.',
   'mobile.connect.error.authRequired': 'Этот сервер требует пароль или клиентский токен.',
   'mobile.connect.error.passwordFailed': 'Не удалось разблокировать этот сервер. Проверьте пароль.',
-  'mobile.instances.addTitle': 'Добавить инстанс',
+  'mobile.instances.addTitle': 'Добавить машину',
   'mobile.instances.addManual': 'Добавить по адресу',
-  'mobile.instances.editTitle': 'Изменить инстанс',
+  'mobile.instances.editTitle': 'Изменить машину',
   'mobile.instances.edit': 'Изменить',
   'mobile.instances.delete': 'Удалить',
   'mobile.instances.confirmDeleteAria': 'Подтвердить удаление {label}',
   'mobile.instances.cancelEdit': 'Отмена',
   'mobile.instances.label.label': 'Название',
   'mobile.instances.label.placeholder': 'Необязательное отображаемое имя',
-  'mobile.instances.saveNew': 'Сохранить инстанс',
+  'mobile.instances.saveNew': 'Сохранить машину',
   'mobile.instances.status.connectedDirect': 'Подключено · Локальная сеть',
   'mobile.instances.status.connectedRelay': 'Подключено · Приватный relay',
   'mobile.instances.saveEdit': 'Сохранить изменения',
@@ -451,7 +486,7 @@ export const dict: Record<I18nKey, string> = {
   'mobile.menu.files': 'Файлы',
   'mobile.menu.git': 'Git',
   'mobile.menu.terminal': 'Терминал',
-  'mobile.menu.instances': 'Инстансы',
+  'mobile.menu.instances': 'Машины',
   'mobile.menu.update': 'Обновить',
   'mobile.menu.settings': 'Настройки',
   'mobile.sessions.newChatCta': 'Новый чат в {project}',
@@ -545,7 +580,7 @@ export const dict: Record<I18nKey, string> = {
   'layout.rightSidebar.git': 'Git',
   'layout.rightSidebar.files': 'Файлы',
   'layout.rightSidebar.context': 'Контекст',
-  'layout.services.instance': 'Инстанс',
+  'layout.services.instance': 'Машина',
   'layout.services.usage': 'Использование',
   'sessions.sidebar.header.actions.closeSessions': 'Закрыть сессии',
   'sessions.sidebar.header.actions.addProject': 'Добавить проект',
@@ -986,6 +1021,7 @@ export const dict: Record<I18nKey, string> = {
   'sessions.sidebar.group.issue.status.open': 'Задача открыта',
   'sessions.sidebar.group.issue.status.completed': 'Завершено',
   'sessions.sidebar.group.issue.status.notPlanned': 'Не запланировано',
+  'sessions.sidebar.group.issue.status.duplicate': 'Дубликат',
   'sessions.sidebar.group.pr.status.draft': 'Черновик PR',
   'sessions.sidebar.group.mr.status.draft': 'Черновик MR',
   'sessions.sidebar.group.pr.status.closed': 'Закрыт',
@@ -1473,7 +1509,7 @@ export const dict: Record<I18nKey, string> = {
   'gitView.toast.renameBranchFailed': 'Не удалось переименовать {oldName} в {newName}',
   'gitView.toast.renamedBranch': '{oldName} переименован в {newName}',
   'gitView.toast.restoreStashFailed': 'Не удалось восстановить stash',
-  'gitView.toast.restoreStashManually': 'Требуется ручное восстановление stash',
+  'gitView.toast.restoreStashManually': 'Восстановить stash вручную',
   'gitView.toast.revertFailed': 'Не удалось откатить изменения',
   'gitView.toast.revertedFile': 'Откачено: {path}',
   'gitView.toast.revertedFilesPlural': 'Откачено {count} файлов',
@@ -2123,7 +2159,8 @@ export const dict: Record<I18nKey, string> = {
   'chat.extensionWait.actions.stop': 'Перестать ждать',
   'chat.extensionWait.toast.stopFailed': 'Не удалось связаться с сервером, чтобы прекратить ожидание. Повторите попытку.',
   'chat.draftDirtyNotice.tooltip': 'В этой ветке есть незакоммиченные изменения.\nНовая сессия может конфликтовать с ними. Возможно, стоит сначала закоммитить их или использовать другой ворктрей.',
-  'chat.draftDirtyNotice.indicatorAria': 'Незакоммиченные изменения в этом каталоге',
+  'chat.draftDirtyNotice.label': 'Незакоммиченные изменения',
+  'chat.draftDirtyNotice.shortLabel': 'Незакоммиченные',
   'diffView.hunk.label': 'Хунки',
   'diffView.hunk.stage': 'Добавить в индекс',
   'diffView.hunk.unstage': 'Убрать из индекса',
@@ -2221,7 +2258,7 @@ export const dict: Record<I18nKey, string> = {
   'inlineComment.actions.deleteComment': 'Удалить комментарий',
   'inlineComment.toast.selectSessionToSave': 'Выберите сессию для сохранения комментария',
   'inlineComment.toast.noRoom': 'Не удалось сохранить комментарий: для неотправленных комментариев не осталось места. Отправьте или удалите часть из них — в этой или другой сессии, — затем повторите попытку.',
-  'header.services.openWithCurrent': 'Открыть инстанс, использование и MCP (текущий: {current})',
+  'header.services.openWithCurrent': 'Открыть машину, использование и MCP (текущая: {current})',
   'header.services.open': 'Открыть сервисы, использование и MCP',
   'header.services.title': 'Сервисы',
   'header.services.viewAria': 'Просмотреть сервисы',
@@ -2231,11 +2268,11 @@ export const dict: Record<I18nKey, string> = {
   'header.services.noRateLimits': 'Лимиты запросов недоступны.',
   'header.services.noRateLimitsReported': 'Лимиты запросов не сообщаются.',
   'header.services.usageRefreshFailedStale': 'Показаны ранее полученные данные об использовании. Не удалось обновить: {error}',
-  'header.services.remoteUpdate.title': 'Обновление удалённого инстанса',
+  'header.services.remoteUpdate.title': 'Обновление машины',
   'header.services.remoteUpdate.checking': 'Поиск обновлений...',
-  'header.services.remoteUpdate.upToDate': 'Этот инстанс актуален.',
-  'header.services.remoteUpdate.available': 'Для этого инстанса доступна версия {version}.',
-  'header.services.remoteUpdate.error': 'Не удалось проверить обновления удалённого инстанса',
+  'header.services.remoteUpdate.upToDate': 'Эта машина обновлена.',
+  'header.services.remoteUpdate.available': 'Для этой машины доступна версия {version}.',
+  'header.services.remoteUpdate.error': 'Не удалось проверить обновления машины',
   'header.services.remoteUpdate.actions.open': 'Обновить',
   'header.services.used': 'Использовано',
   'header.services.remaining': 'Осталось',
@@ -2572,6 +2609,8 @@ export const dict: Record<I18nKey, string> = {
   'chat.promptNavigator.aria': 'Навигация по промптам',
   'chat.promptNavigator.currentPrompt': 'Текущий промпт',
   'chat.promptNavigator.loadMore': 'Загрузить ещё промпты',
+  'chat.promptNavigator.searchPlaceholder': 'Поиск промптов...',
+  'chat.promptNavigator.emptySearch': 'Нет подходящих промптов',
   'chat.timeline.relative.justNow': 'только что',
   'chat.timeline.relative.minutesAgo': '{count} мин назад',
   'chat.timeline.relative.hoursAgo': '{count} ч назад',
@@ -2731,7 +2770,6 @@ export const dict: Record<I18nKey, string> = {
   'chat.textSelection.toast.addToNotesFailed': 'Не удалось добавить в заметки',
   'chat.textSelection.toast.addToNotesSuccess': 'Выделенный текст добавлен в заметки',
   'chat.textSelection.toast.addToNotesSummaryFailed': 'Не удалось составить сводку, выделенный текст добавлен в заметки',
-  'chat.textSelection.actions.addToInput': 'Цитировать',
   'chat.textSelection.actions.read': 'Прочитать',
   'chat.textSelection.actions.stopReading': 'Остановить',
   'chat.textSelection.actions.comment': 'Прокомментировать',
@@ -2743,7 +2781,6 @@ export const dict: Record<I18nKey, string> = {
   'chat.textSelection.comment.save': 'Сохранить комментарий',
   'chat.textSelection.comment.attachFailed': 'Не удалось прикрепить комментарий. Сократите его или уберите другой прикреплённый контекст, затем попробуйте снова.',
   'chat.textSelection.actions.addToNotes': 'Добавить в заметки',
-  'chat.textSelection.title.addToCurrentChat': 'Добавить в текущий чат',
   'chat.textSelection.title.saveInsightToNotes': 'Сохранить выделенный текст в заметки',
   'chat.messageBody.actions.revertAria': 'Откатить до этого сообщения',
   'chat.messageBody.actions.revert': 'Откатить отсюда',
@@ -2781,7 +2818,6 @@ export const dict: Record<I18nKey, string> = {
   'chat.messageBody.actions.startNewSession': 'Начать новую сессию из этого ответа',
   'chat.messageBody.actions.startNewMultiRun': 'Начать новый мульти-запуск из этого ответа',
   'chat.messageBody.actions.branchMenu': 'Продолжить с этого ответа',
-  'chat.messageBody.footer.reasoningTooltip': 'Рассуждение: {effort}',
   'chat.messageBody.forkDialog.instructions.label': 'Инструкции',
   'chat.messageBody.forkDialog.instructions.placeholder': 'Добавьте инструкции для новой сессии…',
   'chat.messageBody.forkDialog.createWorktree': 'Создать ворктрей',
@@ -2807,12 +2843,15 @@ export const dict: Record<I18nKey, string> = {
   'chat.messageBody.toast.generateImageFailed': 'Не удалось сгенерировать изображение',
   'chat.chatInput.actions.commands': 'Команды',
   'chat.chatInput.actions.attachFiles': 'Прикрепить файлы',
+  'chat.chatInput.actions.takePhoto': 'Сделать фото',
   'chat.chatInput.actions.addAttachment': 'Добавить вложение',
   'chat.chatInput.actions.modelAgentSettings': 'Настройки модели и агента',
   'chat.chatInput.actions.sendMessageAria': 'Отправить сообщение',
   'chat.chatInput.actions.queueMessageAria': 'Поставить сообщение в очередь',
   'chat.chatInput.actions.stopGeneratingAria': 'Остановить генерацию',
   'chat.chatInput.placeholder.shell': 'Введите shell-команду...',
+  'chat.chatInput.agentStatus.nextMessage': 'Следующее сообщение уйдёт агенту {agent}',
+  'chat.chatInput.agentStatus.selected': 'Выбранный агент: {agent}',
   'chat.chatInput.placeholder.chat': 'Планируйте, создавайте или спрашивайте. @ — упоминание, $ — навыки, / — команды',
   'chat.chatInput.placeholder.chatCompact': 'Планируйте, создавайте или спрашивайте',
   'chat.chatInput.placeholder.selectSession': 'Выберите или создайте сессию, чтобы начать общение',
@@ -2851,6 +2890,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.chatInput.toast.skillLoadFailed': 'Навык «{skill}» не загрузился со своего MCP-сервера. Проверьте, что он подключён в разделе «Настройки», затем отправьте снова.',
   'chat.chatInput.toast.noModelSelected': 'Выберите провайдера и модель перед отправкой.',
   'chat.chatInput.toast.clipboardAttachFailed': 'Не удалось прикрепить изображение из буфера обмена',
+  'chat.chatInput.toast.photoAttachFailed': 'Не удалось прочитать фото',
   'chat.chatInput.toast.clipboardTextAttachFailed': 'Не удалось прикрепить вставленный текст как файл',
   'chat.chatInput.largeTextPaste.title': 'Обнаружен большой текст',
   'chat.chatInput.largeTextPaste.attach': 'Прикрепить как файл',
@@ -2887,6 +2927,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.chatInput.draftPicker.searchBranches': 'Поиск веток...',
   'chat.chatInput.draftPicker.noProjectsFound': 'Проекты не найдены.',
   'chat.chatInput.draftPicker.addProject': 'Добавить проект…',
+  'chat.chatInput.draftPicker.noBranchesFound': 'Ветки или ворктреи не найдены.',
   'chat.chatInput.worktrees': 'Ворктреи',
   'chat.chatInput.worktreeQuick': 'Быстрый ворктрей',
   'chat.chatInput.worktreeCustom': 'Новый ворктрей…',
@@ -3201,9 +3242,9 @@ export const dict: Record<I18nKey, string> = {
   'openInApp.actions.refreshApps': 'Обновить приложения',
   'openInApp.toast.pathCopied': 'Путь скопирован в буфер обмена',
   'openInApp.toast.sshOpenFailed': 'Не удалось открыть {app}. Проверьте, что приложение установлено на этом компьютере.',
-  'openInApp.toast.sshInstanceChanged': 'Окно переключилось на другой экземпляр, ещё до открытия {app}. Повторите попытку.',
-  'openInApp.toast.sshSettingsMismatch': '{app} не подключится так, как этот экземпляр: его SSH-команда задаёт {settings}, а {app} их не читает. Перенесите их в запись хоста в ~/.ssh/config.',
-  'openInApp.toast.sshUnresolved': 'Не удалось прочитать SSH-настройки этого экземпляра, поэтому {app} не открылось. Проверьте SSH-команду экземпляра.',
+  'openInApp.toast.sshInstanceChanged': 'Это окно переключилось на другую машину до открытия {app}. Повторите попытку.',
+  'openInApp.toast.sshSettingsMismatch': '{app} не подключится так, как эта машина: её SSH-команда задаёт {settings}, а {app} их не читает. Перенесите их в запись хоста в ~/.ssh/config.',
+  'openInApp.toast.sshUnresolved': 'Не удалось прочитать SSH-настройки этой машины, поэтому {app} не открылось. Проверьте её SSH-команду.',
   'openInApp.toast.sshUnsupported': '{app} не умеет открывать этот проект по SSH.',
   'projectActions.actions.addActionAria': 'Добавить действие',
   'projectActions.actions.addAction': 'Добавить действие',
@@ -3237,7 +3278,7 @@ export const dict: Record<I18nKey, string> = {
   'projects.opencodeTrust.skip': 'В другой раз',
   'projects.opencodeTrust.trust': 'Доверять и открыть',
   'projects.opencodeTrust.saveFailed': 'Не удалось сохранить ваш ответ. Попробуйте снова.',
-  'projectActions.actions.autoDiscoverTooltip': 'Автоматически обнаружить и запустить сервер разработки',
+  'projectActions.actions.autoDiscoverTooltip': 'Запустить автоматический поиск dev-сервера',
   'projectActions.actions.chooseActionAria': 'Выберите действие проекта',
   'projectActions.actions.openPreview': 'Открыть предпросмотр',
   'projectActions.actions.runNamedAria': 'Запустить {name}',
@@ -3284,7 +3325,7 @@ export const dict: Record<I18nKey, string> = {
   'sessionAuth.password.placeholder': 'Введите пароль',
   'sessionAuth.toast.passkeyAdded': 'Passkey добавлен',
   'sessionAuth.toast.passkeySetupCanceled': 'Настройка passkey отменена',
-  'desktopHostSwitcher.title': 'Экземпляр',
+  'desktopHostSwitcher.title': 'Машина',
   'desktopHostSwitcher.description': 'Переключение между локальным и удалёнными серверами OpenChamber',
   'desktopHostSwitcher.header.current': 'Текущий',
   'desktopHostSwitcher.header.default': 'По умолчанию',
@@ -3300,7 +3341,7 @@ export const dict: Record<I18nKey, string> = {
   'desktopHostSwitcher.status.relayLimit': 'Лимит Relay исчерпан',
   'desktopHostSwitcher.status.unknown': 'Неизвестно',
   'desktopHostSwitcher.status.ping': ' · пинг {ms}мс',
-  'desktopHostSwitcher.statusAria': 'Статус экземпляра',
+  'desktopHostSwitcher.statusAria': 'Статус машины',
   'desktopHostSwitcher.sshPhase.ready': 'Готово',
   'desktopHostSwitcher.sshPhase.error': 'Ошибка',
   'desktopHostSwitcher.sshPhase.reconnecting': 'Переподключение',
@@ -3314,38 +3355,38 @@ export const dict: Record<I18nKey, string> = {
   'desktopHostSwitcher.sshPhase.startingServer': 'Запуск сервера',
   'desktopHostSwitcher.sshPhase.forwardingPorts': 'Переадресация портов',
   'desktopHostSwitcher.sshPhase.idle': 'Простой',
-  'desktopHostSwitcher.ssh.needInstancesHint': 'Нужны SSH-экземпляры? Управляйте ими в настройках.',
-  'desktopHostSwitcher.ssh.instanceFallback': 'SSH-экземпляр',
+  'desktopHostSwitcher.ssh.needInstancesHint': 'Нужны SSH-машины? Управляйте ими в настройках.',
+  'desktopHostSwitcher.ssh.instanceFallback': 'SSH-машина',
   'desktopHostSwitcher.ssh.connectingTo': 'Подключение к {host}',
   'desktopHostSwitcher.actions.refresh': 'Обновить',
-  'desktopHostSwitcher.actions.refreshInstancesAria': 'Обновить экземпляры',
+  'desktopHostSwitcher.actions.refreshInstancesAria': 'Обновить машины',
   'desktopHostSwitcher.actions.remoteSsh': 'Удалённый SSH',
-  'desktopHostSwitcher.actions.instanceActionsAria': 'Действия с экземпляром',
+  'desktopHostSwitcher.actions.instanceActionsAria': 'Действия с машиной',
   'desktopHostSwitcher.actions.edit': 'Изменить',
   'desktopHostSwitcher.actions.delete': 'Удалить',
   'desktopHostSwitcher.actions.connect': 'Подключить',
-  'desktopHostSwitcher.actions.defaultInstanceAria': 'Экземпляр по умолчанию',
+  'desktopHostSwitcher.actions.defaultInstanceAria': 'Машина по умолчанию',
   'desktopHostSwitcher.actions.setAsDefaultAria': 'Сделать используемым по умолчанию',
   'desktopHostSwitcher.actions.setAsDefault': 'Сделать используемым по умолчанию',
   'desktopHostSwitcher.actions.openInNewWindowAria': 'Открыть в новом окне',
   'desktopHostSwitcher.actions.openInNewWindow': 'Открыть в новом окне',
-  'desktopHostSwitcher.actions.addInstance': 'Добавить экземпляр',
+  'desktopHostSwitcher.actions.addInstance': 'Добавить машину',
   'desktopHostSwitcher.actions.cancel': 'Отмена',
   'desktopHostSwitcher.actions.save': 'Сохранить',
   'desktopHostSwitcher.actions.add': 'Добавить',
   'desktopHostSwitcher.actions.switchToLocal': 'Переключиться на локальный экземпляр',
   'desktopHostSwitcher.actions.retry': 'Повторить',
-  'desktopHostSwitcher.actions.switchInstanceAria': 'Переключить экземпляр',
-  'desktopHostSwitcher.actions.switchInstance': 'Переключить экземпляр',
+  'desktopHostSwitcher.actions.switchInstanceAria': 'Переключить машину',
+  'desktopHostSwitcher.actions.switchInstance': 'Переключить машину',
   'desktopHostSwitcher.actions.switchToAria': 'Переключиться на {instance}',
   'desktopHostSwitcher.field.labelPlaceholder': 'Название',
   'desktopHostSwitcher.field.labelOptionalPlaceholder': 'Название (необязательно)',
   'desktopHostSwitcher.field.urlPlaceholder': 'https://host:port',
-  'desktopHostSwitcher.state.limitedOnPage': 'Переключатель экземпляров на этой странице ограничен. Используйте локальный экземпляр для восстановления.',
+  'desktopHostSwitcher.state.limitedOnPage': 'Переключатель машин на этой странице ограничен. Используйте локальный вариант для восстановления.',
   'desktopHostSwitcher.state.loading': 'Загрузка...',
-  'desktopHostSwitcher.state.instanceUnreachable': 'Экземпляр недоступен',
-  'desktopHostSwitcher.edit.title': 'Изменить экземпляр',
-  'desktopHostSwitcher.add.title': 'Добавить экземпляр',
+  'desktopHostSwitcher.state.instanceUnreachable': 'Машина недоступна',
+  'desktopHostSwitcher.edit.title': 'Изменить машину',
+  'desktopHostSwitcher.add.title': 'Добавить машину',
   'desktopHostSwitcher.error.failedToSave': 'Не удалось сохранить',
   'desktopHostSwitcher.error.failedToLoad': 'Не удалось загрузить',
   'desktopHostSwitcher.error.invalidUrl': 'Неверный URL (должен быть http/https)',
@@ -3355,17 +3396,17 @@ export const dict: Record<I18nKey, string> = {
   'desktopHostSwitcher.error.failedToOpenNewWindow': 'Не удалось открыть новое окно',
   'desktopHostSwitcher.instance.local': 'Локальный',
   'tray.instance.local': 'Локальный OpenChamber',
-  'tray.instance.fallback': 'Экземпляр',
-  'desktopHostSwitcher.instance.fallback': 'Экземпляр',
-  'desktopHostSwitcher.startup.title': 'SSH-экземпляр по умолчанию недоступен',
+  'tray.instance.fallback': 'Машина',
+  'desktopHostSwitcher.instance.fallback': 'Машина',
+  'desktopHostSwitcher.startup.title': 'SSH-машина по умолчанию недоступна',
   'desktopHostSwitcher.startup.connectingTo': 'Подключение к {host}...',
-  'desktopHostSwitcher.startup.failed': 'Не удалось подключить SSH-экземпляр по умолчанию.',
-  'desktopHostSwitcher.toast.sshConnected': 'SSH-экземпляр "{host}" подключён',
-  'desktopHostSwitcher.toast.sshFailedToConnect': 'Не удалось подключить SSH-экземпляр "{host}"',
-  'desktopHostSwitcher.toast.instanceUnreachable': 'Экземпляр "{host}" недоступен',
+  'desktopHostSwitcher.startup.failed': 'Не удалось подключить SSH-машину по умолчанию.',
+  'desktopHostSwitcher.toast.sshConnected': 'SSH-машина «{host}» подключена',
+  'desktopHostSwitcher.toast.sshFailedToConnect': 'Не удалось подключить SSH-машину «{host}»',
+  'desktopHostSwitcher.toast.instanceUnreachable': 'Машина «{host}» недоступна',
   'desktopHostSwitcher.toast.relayLimit': 'Relay отклонил подключение к «{host}»: слишком много устройств или переподключений. Закройте OpenChamber на другом устройстве или подождите минуту и попробуйте снова.',
   'relayConnection.limitReached.title': 'Relay отклонил подключение',
-  'relayConnection.limitReached.description': 'Слишком много устройств или переподключений для этого инстанса. Закройте OpenChamber на другом устройстве или подождите минуту и попробуйте снова.',
+  'relayConnection.limitReached.description': 'Слишком много устройств или переподключений для этой машины. Закройте OpenChamber на другом устройстве или подождите минуту, затем попробуйте снова.',
   'relayConnection.limitReached.retry': 'Попробовать снова',
   'miniChat.window.title': 'Мини-чат',
   'miniChat.header.newSession': 'Новая сессия',
@@ -3495,7 +3536,7 @@ export const dict: Record<I18nKey, string> = {
   'onboarding.remoteConnection.actions.chooseDifferentServer': 'Выбрать другой сервер',
   'onboarding.remoteConnection.actions.useLocalInstead': 'Использовать локальный',
   'onboarding.remoteConnection.probe.authMessage': 'Сервер требует аутентификацию. Вы всё равно можете подключиться, но может потребоваться ввести учётные данные.',
-  'onboarding.remoteConnection.probe.updateRecommendedMessage': 'Этот экземпляр работает на другой версии OpenChamber. Вы можете подключиться, но обновите оба приложения, если что-то не работает.',
+  'onboarding.remoteConnection.probe.updateRecommendedMessage': 'Эта машина работает на другой версии OpenChamber. Вы можете подключиться, но обновите оба приложения, если что-то не работает.',
   'onboarding.remoteConnection.probe.incompatibleMessage': 'На сервере запущен OpenChamber, но он несовместим с этой версией приложения. Обновите OpenChamber на сервере и попробуйте снова.',
   'onboarding.remoteConnection.probe.wrongServiceMessage': 'Сервер ответил, но на нём не запущен OpenChamber. Убедитесь, что адрес указывает на сервер OpenChamber.',
   'onboarding.remoteConnection.probe.unreachableMessage': 'Сервер недоступен. Проверьте сетевое подключение и адрес сервера.',
@@ -3712,13 +3753,15 @@ export const dict: Record<I18nKey, string> = {
   'common.duration.secondsCompact': '{seconds} с',
   'common.duration.minutesSecondsCompact': '{minutes} мин {seconds} с',
   'common.duration.hoursMinutesCompact': '{hours} ч {minutes} мин',
+  'common.duration.daysHoursCompact': '{days} д {hours} ч',
   'contextFileOpen.failure.tooLarge': '{name} слишком большой, чтобы открыть',
   'contextFileOpen.failure.tooLargeDetail': 'Более {count} строк · {size}',
   'contextFileOpen.failure.tooLargeSize': 'Больше {limit} · {size}',
   'contextFileOpen.failure.missing': '{name} не найден',
   'contextFileOpen.failure.unreadable': 'Не удалось открыть {name}',
   'quota.window.5h': '5 часов',
-  'quota.window.7d': 'Лимит на 7 дней',
+  'quota.reset.inDuration': 'через {duration}',
+  'quota.reset.lessThanMinute': 'меньше минуты',
   'quota.window.extraUsage': 'Дополнительное использование',
   'quota.window.weekly': 'Еженедельно',
   'quota.window.daily': 'Дневной',
@@ -3789,6 +3832,21 @@ export const dict: Record<I18nKey, string> = {
   'chat.workStatus.action.openMr': 'Открыть мердж-реквест',
   'chat.workStatus.action.openSubagent': 'Открыть {name}',
   'chat.workStatus.section.usage': 'Использование',
+  'chat.workStatus.usage.limitReset.session': 'Доступны сбросы 5-часового лимита',
+  'chat.workStatus.usage.limitReset.weekly': 'Доступны сбросы недельного лимита',
+  'chat.workStatus.usage.limitReset.model': 'Доступны сбросы лимита {model}',
+  'chat.workStatus.usage.limitReset.general': 'Доступны сбросы лимита',
+  'chat.workStatus.usage.limitReset.until': 'до {date}',
+  'chat.workStatus.usage.limitReset.use': 'Использовать сброс сейчас',
+  'chat.workStatus.usage.limitReset.confirm.title': 'Использовать сброс лимита?',
+  'chat.workStatus.usage.limitReset.confirm.session': '{provider} сразу вернёт ваш 5-часовой лимит к полному. Это израсходует один сброс, и отменить это нельзя.',
+  'chat.workStatus.usage.limitReset.confirm.weekly': '{provider} сразу вернёт ваш недельный лимит к полному. Это израсходует один сброс, и отменить это нельзя.',
+  'chat.workStatus.usage.limitReset.confirm.model': '{provider} вернёт недельное использование, потраченное на {model}. Это израсходует один сброс, и отменить это нельзя.',
+  'chat.workStatus.usage.limitReset.confirm.general': '{provider} сразу вернёт ваши лимиты к полным. Это израсходует один сброс, и отменить это нельзя.',
+  'chat.workStatus.usage.limitReset.confirm.action': 'Использовать сброс',
+  'chat.workStatus.usage.limitReset.used': 'Сброс лимита использован',
+  'chat.workStatus.usage.limitReset.useFailed': 'Не удалось использовать сброс лимита',
+  'chat.workStatus.usage.limitReset.unconfirmed': 'Не удалось подтвердить сброс лимита',
   'chat.workStatus.section.telemetry': 'Статистика хода',
   'chat.workStatus.telemetry.previousTurn': 'Предыдущий ход',
   'chat.workStatus.telemetry.previousTurnRate': 'Предыдущий ход · {rate}',
@@ -3933,7 +3991,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.revertPopover.staged': 'Откачено: {count}',
   "chat.revertPopover.toast.restoreFailed": 'Не удалось восстановить откаченные сообщения',
   'chat.workStatus.mcp.needsAuthHint': 'Войдите на этот MCP-сервер в разделе «Настройки → MCP».',
-  'header.services.tooltip.currentInstance': 'Текущий инстанс: {current} ({toggle})',
+  'header.services.tooltip.currentInstance': 'Текущая машина: {current} ({toggle})',
   'header.workStatusPanel.showOverlay': 'Показывать статус работы поверх чата',
   'settings.mcp.page.connection.title': 'Как к нему подключиться',
   'settings.mcp.page.connection.description': 'Вставьте команду, которая его запускает, или ссылку на размещённый сервер.',
@@ -4122,7 +4180,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.trustPaused.action': 'Проверить и доверить',
   'chat.worktreeSetup.running': 'Настройка ворктрея: выполняются команды настройки проекта…',
   'chat.draft.creatingSession': 'Создание сессии…',
-  'desktopHostSwitcher.startup.fellBackToLocal': 'Его соединение не открылось, поэтому OpenChamber запустился локально. Подключите его через переключатель инстансов, когда он станет доступен.',
+  'desktopHostSwitcher.startup.fellBackToLocal': 'Его соединение не открылось, поэтому OpenChamber запустился в локальном режиме. Подключите его через переключатель машин, когда он станет доступен.',
   'desktopSafeStart.title': 'OpenChamber постоянно падал',
   'desktopSafeStart.description': 'Панели закрыты, папки свёрнуты.',
   'chat.chatInput.contextPreview.cancelEdit': 'Отменить редактирование',
@@ -4162,4 +4220,6 @@ export const dict: Record<I18nKey, string> = {
   'chat.messageBody.forkDialog.toast.forkFailed': 'Не удалось создать форк сессии',
   'chat.permissionToast.respondFailed': 'Не удалось ответить на запрос разрешения',
   'desktopHostSwitcher.instance.localOpenChamber': 'Локальный OpenChamber',
-};
+} as const;
+
+export type LocaleDictionary = Record<I18nKey, string>;

@@ -1,8 +1,8 @@
 diff --git a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-index 6fe67c47c9..7658078255 100644
+index 6c8893616e..f20770daf3 100644
 --- a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
 +++ b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-@@ -271,8 +271,8 @@ export function DesktopHostSwitcherDialog({
+@@ -222,8 +222,8 @@ export function DesktopHostSwitcherDialog({
        ...h,
        url: normalizeHostUrl(h.url) || h.url,
      }));
@@ -13,7 +13,7 @@ index 6fe67c47c9..7658078255 100644
  
    React.useEffect(() => {
      return subscribeRuntimeEndpointChanged(() => setRuntimeEndpointEpoch((epoch) => epoch + 1));
-@@ -280,8 +280,14 @@ export function DesktopHostSwitcherDialog({
+@@ -231,8 +231,14 @@ export function DesktopHostSwitcherDialog({
  
    const current = React.useMemo(() => {
      void runtimeEndpointEpoch;
@@ -147,10 +147,10 @@ index f9ba7a3e12..d55e18e497 100644
        });
      } else {
 diff --git a/packages/ui/src/hooks/useMenuActions.ts b/packages/ui/src/hooks/useMenuActions.ts
-index e561bdbed9..3535bdad0c 100644
+index 1e862435ee..841feff0b5 100644
 --- a/packages/ui/src/hooks/useMenuActions.ts
 +++ b/packages/ui/src/hooks/useMenuActions.ts
-@@ -126,20 +126,20 @@ export const useMenuActions = (
+@@ -127,20 +127,20 @@ export const useMenuActions = (
        .then(() => {
          const { available, error } = useUpdateStore.getState();
          if (error) {
@@ -248,7 +248,7 @@ index 4de7b840cc..d4cc1d2da7 100644
    };
  };
 diff --git a/packages/ui/src/lib/easter-eggs/easterEggCopy.ts b/packages/ui/src/lib/easter-eggs/easterEggCopy.ts
-index 382703aefc..cb6cea76a7 100644
+index a395996f3e..edc4182f89 100644
 --- a/packages/ui/src/lib/easter-eggs/easterEggCopy.ts
 +++ b/packages/ui/src/lib/easter-eggs/easterEggCopy.ts
 @@ -5,6 +5,8 @@ import { useI18n, useI18nStore, type Locale } from '@/lib/i18n';
@@ -260,10 +260,10 @@ index 382703aefc..cb6cea76a7 100644
  const LOADERS = {
    de: () => import('./copy/de'),
    fr: () => import('./copy/fr'),
-@@ -20,7 +22,11 @@ const LOADERS = {
-   tr: () => import('./copy/tr'),
-   ar: () => import('./copy/ar'),
+@@ -22,7 +24,11 @@ const LOADERS = {
    he: () => import('./copy/he'),
+   it: () => import('./copy/it'),
+   gl: () => import('./copy/gl'),
 -} satisfies Record<Exclude<Locale, 'en'>, () => Promise<{ copy: EasterEggCopy }>>;
 +};
 +
@@ -273,7 +273,7 @@ index 382703aefc..cb6cea76a7 100644
  
  const useCopyStore = create<{ byLocale: Partial<Record<Locale, EasterEggCopy>> }>(() => ({ byLocale: { en: enCopy } }));
  
-@@ -28,6 +34,7 @@ const requested = new Set<Locale>(['en']);
+@@ -30,6 +36,7 @@ const requested = new Set<Locale>(['en']);
  
  const request = (locale: Locale) => {
    if (locale === 'en' || requested.has(locale)) return;
@@ -282,7 +282,7 @@ index 382703aefc..cb6cea76a7 100644
    LOADERS[locale]()
      .then(({ copy }) => useCopyStore.setState((state) => ({ byLocale: { ...state.byLocale, [locale]: copy } })))
 diff --git a/packages/ui/src/lib/worktreeSessionCreator.ts b/packages/ui/src/lib/worktreeSessionCreator.ts
-index 94e76030f6..c60f5f928e 100644
+index 17074f913e..9442440f8b 100644
 --- a/packages/ui/src/lib/worktreeSessionCreator.ts
 +++ b/packages/ui/src/lib/worktreeSessionCreator.ts
 @@ -1,5 +1,6 @@
@@ -292,9 +292,9 @@ index 94e76030f6..c60f5f928e 100644
  import { useSessionUIStore, type NewSessionDraftState } from '@/sync/session-ui-store';
  import { useProjectsStore } from '@/stores/useProjectsStore';
  import { useConfigStore } from '@/stores/useConfigStore';
-@@ -29,6 +30,9 @@ import { projectPathForCheckoutFolder } from '@/lib/worktrees/worktreePaths';
- import { normalizePath } from '@/lib/pathNormalization';
- import { resolveProjectForDirectory } from '@/lib/projectResolution';
+@@ -31,6 +32,9 @@ import { resolveProjectForDirectory } from '@/lib/projectResolution';
+ import { nodeIdOfLocation } from '@/lib/locations/location';
+ import { createProjectIdFromPath } from '@/lib/projectId';
  
 +const translateToast = (key: I18nKey, params?: I18nParams): string =>
 +  formatMessage(useI18nStore.getState().dictionary, key, params);
@@ -302,9 +302,9 @@ index 94e76030f6..c60f5f928e 100644
  const waitForWorktreeBootstrapIfEnabled = async (project: ProjectRef, directory: string): Promise<void> => {
    if (await getWorktreeSetupWaitEnabled(project)) {
      await waitForWorktreeBootstrap(directory);
-@@ -157,8 +161,8 @@ const createInstantWorktreeDraft = async (options?: {
+@@ -168,14 +172,19 @@ const createInstantWorktreeDraft = async (options?: {
  
-   const activeProject = useProjectsStore.getState().getActiveProject();
+   const activeProject = options?.project ?? useProjectsStore.getState().getActiveProject();
    if (!activeProject?.path) {
 -    toast.error('No active project', {
 -      description: 'Please select a project first.',
@@ -313,18 +313,19 @@ index 94e76030f6..c60f5f928e 100644
      });
      return null;
    }
-@@ -173,8 +177,8 @@ const createInstantWorktreeDraft = async (options?: {
-   }
  
-   if (!isGitRepo) {
--    toast.error('Not a Git repository', {
--      description: 'Worktrees can only be created in Git repositories.',
+   const onMachine = nodeIdOfLocation(activeProject.path) !== null;
+-  if (!onMachine && !await isGitRepository(activeProject.path)) return null;
++  if (!onMachine && !await isGitRepository(activeProject.path)) {
 +    toast.error(translateToast('gitView.empty.notGitRepository'), {
 +      description: translateToast('rightSidebar.contextNotesTodo.toast.worktreeRequiresGitRepo'),
-     });
-     return null;
-   }
-@@ -229,14 +233,14 @@ const createInstantWorktreeDraft = async (options?: {
++    });
++    return null;
++  }
+ 
+   isCreatingWorktreeSession = true;
+ 
+@@ -233,14 +242,14 @@ const createInstantWorktreeDraft = async (options?: {
  
      return metadata.path;
    } catch (error) {
@@ -341,7 +342,7 @@ index 94e76030f6..c60f5f928e 100644
        description: message,
      });
      return null;
-@@ -279,14 +283,14 @@ export async function createWorktreeSessionForNewBranch(
+@@ -283,7 +292,7 @@ export async function createWorktreeSessionForNewBranch(
      const start = startPoint?.trim() || 'HEAD';
      const base = preferredBranchName?.trim();
      if (!base) {
@@ -350,15 +351,16 @@ index 94e76030f6..c60f5f928e 100644
      }
  
      const kind = options?.kind ?? 'standard';
- 
-     const projectRef = resolveProjectRef(projectDirectory);
+@@ -292,7 +301,7 @@ export async function createWorktreeSessionForNewBranch(
+       ? { id: createProjectIdFromPath(projectDirectory), path: projectDirectory }
+       : resolveProjectRef(projectDirectory);
      if (!projectRef) {
 -      throw new Error('Project is not registered in OpenChamber');
 +      throw new Error(translateToast('session.newWorktree.error.projectNotRegistered'));
      }
  
      let isGitRepo = false;
-@@ -333,15 +337,15 @@ export async function createWorktreeSessionForNewBranch(
+@@ -339,15 +348,15 @@ export async function createWorktreeSessionForNewBranch(
        const session = await sessionStore.createSession(undefined, startDirectory);
        if (!session) {
          await removeProjectWorktree(projectRef, metadata, { deleteLocalBranch: true }).catch(() => undefined);
@@ -378,10 +380,10 @@ index 94e76030f6..c60f5f928e 100644
      }
    } finally {
 diff --git a/packages/ui/src/sync/session-ui-store.ts b/packages/ui/src/sync/session-ui-store.ts
-index be2714d2fa..76364cb3e9 100644
+index 36025e0b7d..79ccd29da2 100644
 --- a/packages/ui/src/sync/session-ui-store.ts
 +++ b/packages/ui/src/sync/session-ui-store.ts
-@@ -2178,11 +2178,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2123,11 +2123,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkFromMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")
@@ -399,7 +401,7 @@ index be2714d2fa..76364cb3e9 100644
      }
    },
  
-@@ -2194,11 +2198,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2139,11 +2143,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkAfterMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")

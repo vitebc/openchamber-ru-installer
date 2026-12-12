@@ -1,0 +1,16 @@
+{
+ "chat.dispatchedSession.onMachine": "на {machine}",
+ "chat.dispatchedSession.onThisComputer": "на этом компьютере",
+ "chat.dispatchedSession.autoChoseMachine": "Наименее загруженная машина: {machine}",
+ "chat.dispatchedSession.autoChoseThisComputer": "Наименее загруженная машина: этот компьютер",
+ "sessions.sidebar.session.fromHub": "Запущена из {hub}. Её ответы отправляются агенту там.",
+ "settings.machines.route.relay": "Ретранслятор · {address}",
+ "settings.machines.slotsEdit": "Агентов одновременно…",
+ "settings.machines.slotsEditTitle": "Агентов одновременно на {name}",
+ "settings.machines.autoLocal.loadFailed": "Не удалось определить, можно ли отправлять работу на этот компьютер.",
+ "chat.chatInput.machines.auto": "Наименее загруженная машина",
+ "chat.chatInput.machines.autoPicked": "Наименее загруженная машина: {machine}",
+ "chat.chatInput.machines.autoPickedHere": "Наименее загруженная машина: этот компьютер",
+ "chat.chatInput.machines.autoNone": "Сейчас ни одна машина не может взять эту сессию",
+ "chat.chatInput.machines.autoFailed": "Не удалось выбрать машину для этой сессии"
+}
