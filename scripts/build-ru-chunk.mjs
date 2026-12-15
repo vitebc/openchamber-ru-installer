@@ -140,6 +140,9 @@ const required = [
   'machineWork.move.waitingSharedPage',
   'chat.mcpApp.title',
   'fileDownloads.toast.savingTitle',
+  // v2.10.1
+  'settings.machines.agents',
+  'chat.pendingSteer.action.sendAfterReply',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

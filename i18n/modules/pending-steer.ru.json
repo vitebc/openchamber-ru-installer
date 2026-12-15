@@ -1,0 +1,10 @@
+{
+ "chat.pendingSteer.action.edit": "Редактировать",
+ "chat.pendingSteer.action.sendAfterReply": "Отправить после текущего ответа",
+ "chat.pendingSteer.action.delete": "Удалить",
+ "chat.pendingSteer.toast.alreadyDelivered": "Агент уже получил это сообщение",
+ "chat.pendingSteer.toast.withdrawFailed": "Не удалось отозвать сообщение",
+ "chat.pendingSteer.toast.queueUnavailable": "Не удалось поставить сообщение в очередь: для этой сессии ещё не выбрана модель",
+ "chat.pendingSteer.toast.queueFailed": "Не удалось добавить сообщение в очередь. Его текст возвращён в поле ввода.",
+ "chat.pendingSteer.toast.outcomeUnknown": "Не удалось подтвердить, получил ли агент сообщение. Его текст возвращён в поле ввода: проверьте чат, прежде чем отправить его снова."
+}
