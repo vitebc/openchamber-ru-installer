@@ -143,6 +143,9 @@ const required = [
   // v2.10.1
   'settings.machines.agents',
   'chat.pendingSteer.action.sendAfterReply',
+  // v2.10.2
+  'chat.imageViewer.strip.label',
+  'settings.extensions.capability.workflows',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

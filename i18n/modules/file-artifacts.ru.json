@@ -25,6 +25,8 @@
  "filesView.artifact.pdf.zoomOut": "Уменьшить",
  "filesView.artifact.pdf.zoomIn": "Увеличить",
  "filesView.artifact.pdf.loadFailed": "Этот PDF нельзя показать здесь. Скачайте его, чтобы открыть в другом приложении.",
+ "filesView.artifact.pdf.updated": "Этот PDF изменился на диске. Перезагрузка откроет новую версию на странице 1.",
+ "filesView.artifact.pdf.reload": "Перезагрузить",
  "filesView.artifact.state.loading": "Загрузка",
  "filesView.artifact.state.readFailed": "Не удалось прочитать {name}",
  "filesView.artifact.state.retry": "Повторить",

@@ -1,5 +1,19 @@
 {
- "chat.textSelection.title.approveSelection": "Схвалить выделенное",
- "settings.openchamber.visual.field.selectionApprovalText": "Текст схваления выделенного",
- "settings.openchamber.visual.field.selectionApprovalTextInfo": "Собственное сообщение для действия схваления выделенного текста ассистента. Оставьте пустым, чтобы использовать значение по умолчанию."
+ "settings.openchamber.visual.field.selectionQuickReplies": "Быстрые ответы для выделения",
+ "settings.openchamber.visual.field.selectionQuickRepliesInfo": "Кнопки на панели выделения текста. Каждая цитирует выделенный фрагмент и добавляет свой ответ в поле ввода. До пяти.",
+ "settings.openchamber.visual.field.selectionQuickReplyAdd": "Добавить быстрый ответ",
+ "settings.openchamber.visual.field.selectionQuickReplyPromptPlaceholder": "Текст ответа для вставки",
+ "settings.openchamber.visual.field.selectionQuickReplyPromptAria": "Текст быстрого ответа {index}",
+ "settings.openchamber.visual.field.selectionQuickReplyIconAria": "Значок быстрого ответа {index}",
+ "settings.openchamber.visual.field.selectionQuickReplyRemove": "Удалить",
+ "settings.openchamber.visual.field.selectionQuickReplyRemoveAria": "Удалить быстрый ответ {index}",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.thumbUp": "Палец вверх",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.question": "Вопрос",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.check": "Готово",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.lightbulb": "Лампочка",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.book": "Книга",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.bug": "Ошибка",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.fire": "Огонь",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.search": "Поиск",
+ "settings.openchamber.visual.field.selectionQuickReplyIcon.sparkles": "Искры"
 }

@@ -3,5 +3,16 @@
  "contextPanel.browser.auth.username": "Имя пользователя",
  "contextPanel.browser.auth.password": "Пароль",
  "contextPanel.browser.auth.signIn": "Войти",
- "contextPanel.browser.auth.retry": "Неверное имя пользователя или пароль"
+ "contextPanel.browser.auth.retry": "Неверное имя пользователя или пароль",
+ "contextPanel.browser.certificate.title": "Предупреждение о сертификате",
+ "contextPanel.browser.certificate.error.authority": "Сертификат выдан ненадёжным издателем.",
+ "contextPanel.browser.certificate.error.name": "Сертификат не соответствует этому хосту.",
+ "contextPanel.browser.certificate.error.date": "Срок действия сертификата истёк или ещё не начался.",
+ "contextPanel.browser.certificate.warning": "Доверяйте этому сертификату, только если можете проверить его отпечаток.",
+ "contextPanel.browser.certificate.subject": "Субъект",
+ "contextPanel.browser.certificate.issuer": "Издатель",
+ "contextPanel.browser.certificate.validFrom": "Действителен с",
+ "contextPanel.browser.certificate.validUntil": "Действителен до",
+ "contextPanel.browser.certificate.fingerprint": "Отпечаток SHA-256",
+ "contextPanel.browser.certificate.trust": "Доверять до выхода из OpenChamber"
 }

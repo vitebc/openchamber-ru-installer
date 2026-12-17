@@ -81,10 +81,10 @@ index 542a370752..c75f0a8b8b 100644
    React.useEffect(() => {
      void refreshCurrentInstanceLabel();
 diff --git a/packages/ui/src/components/ui/CodeMirrorEditor.tsx b/packages/ui/src/components/ui/CodeMirrorEditor.tsx
-index f9ba7a3e12..d55e18e497 100644
+index e6f20c71c0..c42f86e7cf 100644
 --- a/packages/ui/src/components/ui/CodeMirrorEditor.tsx
 +++ b/packages/ui/src/components/ui/CodeMirrorEditor.tsx
-@@ -13,32 +13,35 @@ import { searchPanelSpace } from '@/lib/codemirror/searchPanelSpace';
+@@ -14,32 +14,35 @@ import { searchPanelSpace } from '@/lib/codemirror/searchPanelSpace';
  import { createVimModeExtensions } from '@/lib/codemirror/vimModeExtension';
  import { cn } from '@/lib/utils';
  import { searchKeymapWithFindShortcut } from '@/lib/codemirror/findShortcut';
@@ -147,10 +147,10 @@ index f9ba7a3e12..d55e18e497 100644
        });
      } else {
 diff --git a/packages/ui/src/hooks/useMenuActions.ts b/packages/ui/src/hooks/useMenuActions.ts
-index 1e862435ee..841feff0b5 100644
+index 834b893260..147aaca8dc 100644
 --- a/packages/ui/src/hooks/useMenuActions.ts
 +++ b/packages/ui/src/hooks/useMenuActions.ts
-@@ -127,20 +127,20 @@ export const useMenuActions = (
+@@ -128,20 +128,20 @@ export const useMenuActions = (
        .then(() => {
          const { available, error } = useUpdateStore.getState();
          if (error) {
@@ -380,7 +380,7 @@ index 17074f913e..9442440f8b 100644
      }
    } finally {
 diff --git a/packages/ui/src/sync/session-ui-store.ts b/packages/ui/src/sync/session-ui-store.ts
-index 36025e0b7d..79ccd29da2 100644
+index 088e01b576..3d1238afe3 100644
 --- a/packages/ui/src/sync/session-ui-store.ts
 +++ b/packages/ui/src/sync/session-ui-store.ts
 @@ -2123,11 +2123,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
