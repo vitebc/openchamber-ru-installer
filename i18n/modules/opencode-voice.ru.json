@@ -1,0 +1,14 @@
+{
+ "settings.voice.page.provider.opencode": "OpenCode",
+ "settings.voice.opencode.ttsTooltip": "Модели озвучивания провайдеров, подключённых вами в OpenCode, с их тарификацией. Повторно вводить ключ не нужно.",
+ "settings.voice.opencode.sttTooltip": "Модели транскрипции провайдеров, подключённых вами в OpenCode, с их тарификацией. Ваше аудио отправляется провайдеру модели.",
+ "settings.voice.opencode.external": "Голос OpenCode требует сервера OpenCode, запущенного самим OpenChamber. Выберите другой источник на этом сервере.",
+ "settings.voice.opencode.voiceInfo": "Название или ID голоса, известный провайдеру модели. Некоторые провайдеры, например ElevenLabs, всегда его требуют.",
+ "settings.voice.opencode.defaultVoice": "Голос модели по умолчанию",
+ "settings.voice.opencode.previewLine": "Вот как OpenChamber будет читать вам ответы.",
+ "settings.voice.opencode.noSpeechModels": "Ни у одного из ваших провайдеров нет модели озвучивания. Подключите подходящего провайдера в разделе «Настройки → Провайдеры».",
+ "settings.voice.opencode.noTranscriptionModels": "Ни у одного из ваших провайдеров нет модели транскрипции. Подключите подходящего провайдера в разделе «Настройки → Провайдеры».",
+ "settings.voice.opencode.unsupported": "Требуется OpenCode 2.6 или новее и актуальный OpenChamber на этом сервере. Обновите их или выберите другой источник.",
+ "settings.voice.opencode.enterprise": "Отключено в корпоративном режиме: озвучивание и диктовка остаются на этой машине. Выберите локальный источник.",
+ "chat.messageBody.tts.readFailed": "Не удалось прочитать текст вслух"
+}

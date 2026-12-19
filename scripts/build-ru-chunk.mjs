@@ -146,6 +146,9 @@ const required = [
   // v2.10.2
   'chat.imageViewer.strip.label',
   'settings.extensions.capability.workflows',
+  // v2.11.0
+  'settings.voice.page.provider.opencode',
+  'sessions.sidebar.sessionDialogs.worktree.unpushedSubmodulesWarning',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

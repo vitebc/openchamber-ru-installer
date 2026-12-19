@@ -45,6 +45,7 @@ import { usageAccountSourceI18n } from './usage-account-source.i18n';
 import { heapSnapshotI18n } from './heap-snapshot.i18n';
 import { consoleBudgetsI18n } from './console-budgets.i18n';
 import { imageToolI18n } from './image-tool.i18n';
+import { openCodeVoiceI18n } from './opencode-voice.i18n';
 import { sharePagesI18n } from './share-pages.i18n';
 import { receivedPagesI18n } from './received-pages.i18n';
 import { accountPagesI18n } from './account-pages.i18n';
@@ -284,6 +285,7 @@ export const dict: Record<I18nKey, string> = {
   ...heapSnapshotI18n.ru,
   ...consoleBudgetsI18n.ru,
   ...imageToolI18n.ru,
+  ...openCodeVoiceI18n.ru,
   ...sharePagesI18n.ru,
   ...receivedPagesI18n.ru,
   ...accountPagesI18n.ru,
@@ -1090,6 +1092,7 @@ export const dict: Record<I18nKey, string> = {
   'sessions.sidebar.sessionDialogs.worktree.pathUnavailable': 'Путь к worktree недоступен.',
   'sessions.sidebar.sessionDialogs.worktree.uncommittedWarning': 'Незафиксированные изменения будут отброшены.',
   'sessions.sidebar.sessionDialogs.worktree.uncommittedCheckFailedWarning': 'Не удалось проверить наличие незафиксированных изменений. Они будут потеряны.',
+  'sessions.sidebar.sessionDialogs.worktree.unpushedSubmodulesWarning': 'Незапушенные коммиты в {paths} будут потеряны.',
   'sessions.sidebar.sessionDialogs.actions.deleteRemoteBranch': 'Удалить удалённую ветку',
   'sessions.sidebar.sessionDialogs.actions.remoteBranchInfoUnavailable': 'Информация об удалённой ветке недоступна',
   'sessions.sidebar.sessionDialogs.actions.deleteLocalBranch': 'Удалить локальную ветку',
@@ -2697,7 +2700,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.commandAutocomplete.command.scheduleTaskDescription': 'Задать запланированную задачу через управляемый диалог.',
   'chat.chatInput.toast.craftGoalFailed': 'Не удалось начать формулирование цели',
   'chat.chatInput.toast.scheduleTaskFailed': 'Не удалось начать настройку запланированной задачи',
-  'chat.commandAutocomplete.command.catchUpDescription': 'Восстановить контекст: чем вы занимались и с чего продолжить.',
+  'chat.commandAutocomplete.command.catchUpDescription': 'Просмотреть сессии «В работе» в новом чате. В этом чате агент может запушить обновления, закрыть PR и issues и отметить чат завершённым.',
   'chat.commandAutocomplete.command.debugDescription': 'Управляемое исследование первопричины ошибки перед предложением исправления.',
   'chat.commandAutocomplete.command.weighDescription': 'Взвесьте 2–3 подхода с компромиссами и рекомендацией перед выбором.',
   'chat.commandAutocomplete.command.exploreDescription': 'Ориентируйтесь в этой кодовой базе: обзор архитектуры и основных частей.',
@@ -2874,6 +2877,19 @@ export const dict: Record<I18nKey, string> = {
   'chat.chatInput.placeholder.chat': 'Планируйте, создавайте или спрашивайте. @ — упоминание, $ — навыки, / — команды',
   'chat.chatInput.placeholder.chatCompact': 'Планируйте, создавайте или спрашивайте',
   'chat.chatInput.placeholder.selectSession': 'Выберите или создайте сессию, чтобы начать общение',
+  'voice.chat.mode': 'Разговор',
+  'voice.chat.starting': 'Запуск…',
+  'voice.chat.speaking': 'Вы говорите',
+  'voice.chat.reading': 'Агент говорит',
+  'voice.chat.working': 'Агент работает',
+  'voice.chat.failed': 'Ошибка голосового ввода. Попробуйте снова.',
+  'voice.chat.paused': 'Микрофон выключен',
+  'voice.chat.listening': 'Слушаю · Автоотправка',
+  'voice.chat.stop': 'Остановить агента',
+  'voice.chat.mute': 'Выключить микрофон',
+  'voice.chat.resume': 'Продолжить',
+  'voice.chat.end': 'Завершить',
+  'voice.chat.switchHere': 'Говорить здесь',
   'chat.dictation.start': 'Начать диктовку',
   'chat.dictation.overlayAria': 'Диктовка',
   'chat.dictation.downloadingModel': 'Загрузка речевой модели...',

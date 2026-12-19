@@ -380,10 +380,10 @@ index 17074f913e..9442440f8b 100644
      }
    } finally {
 diff --git a/packages/ui/src/sync/session-ui-store.ts b/packages/ui/src/sync/session-ui-store.ts
-index 088e01b576..3d1238afe3 100644
+index e81e5aa92a..6a550b7eef 100644
 --- a/packages/ui/src/sync/session-ui-store.ts
 +++ b/packages/ui/src/sync/session-ui-store.ts
-@@ -2123,11 +2123,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2115,11 +2115,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkFromMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")
@@ -401,7 +401,7 @@ index 088e01b576..3d1238afe3 100644
      }
    },
  
-@@ -2139,11 +2143,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2131,11 +2135,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkAfterMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")
