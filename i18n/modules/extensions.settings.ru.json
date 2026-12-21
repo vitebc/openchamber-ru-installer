@@ -195,6 +195,7 @@
  "settings.extensions.opencodePlugin.options.secretClear.aria": "Очистить {label}",
  "settings.extensions.opencodePlugin.options.selectPlaceholder": "Выберите вариант",
  "settings.extensions.opencodePlugin.options.deliveryRestart": "Изменения вступят в силу при следующем запуске OpenCode.",
+ "settings.extensions.settings.loadFailed": "Не удалось загрузить настройки расширения.",
  "settings.extensions.opencodePlugin.options.loadFailed": "Не удалось загрузить параметры плагина.",
  "settings.extensions.opencodePlugin.options.saveFailed": "Не удалось сохранить параметры плагина.",
  "settings.extensions.opencodePlugin.options.saveFailedReason": "Не удалось сохранить параметры плагина: {reason}"

@@ -37,6 +37,7 @@ import { webSearchI18n } from './websearch.i18n';
 import { sessionWarmingI18n } from './session-warming.i18n';
 import { sessionCostI18n } from './session-cost.i18n';
 import { connectionHeartbeatI18n } from './connection-heartbeat.i18n';
+import { scheduledTaskProjectsI18n } from './scheduled-task-projects.i18n';
 import { machineUsageI18n } from './machine-usage.i18n';
 import { openCodeProxyI18n } from './opencode-proxy.i18n';
 import { workStatusAccountsI18n } from './work-status-accounts.i18n';
@@ -95,6 +96,7 @@ import { markdownOutlineI18n } from './markdown-outline.i18n';
 import { markdownGithubI18n } from './markdown-github.i18n';
 import { autocompleteScopeI18n } from './autocomplete-scope.i18n';
 import { chatExchangeI18n } from './chat-exchange.i18n';
+import { pinnedRowI18n } from './pinned-row.i18n';
 import { integrateConflictI18n } from './integrate-conflict.i18n';
 import { workflowsI18n } from './workflows.i18n';
 import { workflowsPanelI18n } from './workflows-panel.i18n';
@@ -277,6 +279,7 @@ export const dict: Record<I18nKey, string> = {
   ...sessionWarmingI18n.ru,
   ...sessionCostI18n.ru,
   ...connectionHeartbeatI18n.ru,
+  ...scheduledTaskProjectsI18n.ru,
   ...machineUsageI18n.ru,
   ...openCodeProxyI18n.ru,
   ...workStatusAccountsI18n.ru,
@@ -333,6 +336,7 @@ export const dict: Record<I18nKey, string> = {
   ...markdownGithubI18n['ru'],
   ...autocompleteScopeI18n['ru'],
   ...chatExchangeI18n['ru'],
+  ...pinnedRowI18n['ru'],
   ...integrateConflictI18n['ru'],
   ...workflowsI18n['ru'],
   ...workflowsPanelI18n['ru'],
@@ -364,6 +368,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.message.context.codeCommentFile': 'Комментарий к {file}',
   'chat.message.context.chatQuote': 'Цитата из более раннего сообщения',
   'chat.message.context.showQuoteSource': 'Показать в исходном сообщении',
+  'chat.message.context.jumpToUserMessage': 'Перейти к сообщению пользователя',
   'chat.message.context.fileQuote': 'Фрагмент из {file}',
   'chat.chatInput.chatQuoteContextRemove': 'Убрать цитаты из чата',
   'chat.chatInput.contextPreview.edit': 'Редактировать комментарий',
@@ -674,6 +679,8 @@ export const dict: Record<I18nKey, string> = {
   'sessions.scheduledTasks.editor.targetHint': 'Ждёт в очереди сообщений, пока сессия не освободится. «Использовать настройки по умолчанию» сохраняет выбор целевой сессии.',
   'sessions.scheduledTasks.editor.targetLoadFailed': 'Не удалось загрузить сессии этого проекта.',
   'sessions.scheduledTasks.editor.targetRetry': 'Попробовать снова',
+  'sessions.scheduledTasks.editor.chatsCatalogFailed': 'Не удалось загрузить модели и агентов для чатов.',
+  'sessions.scheduledTasks.editor.projectRemoved': 'Этот проект удалён, поэтому загрузить его модели и агентов нельзя.',
   'sessions.scheduledTasks.editor.targetRequired': 'Выберите целевую сессию.',
   'sessions.scheduledTasks.editor.target.search': 'Поиск сессий',
   'sessions.scheduledTasks.editor.target.empty': 'В этом проекте нет сессий.',
@@ -1286,6 +1293,7 @@ export const dict: Record<I18nKey, string> = {
   'gitView.history.renderDiffAnyway': 'Всё равно отрисовать',
   'gitView.history.title': 'История',
   'gitView.history.refresh': 'Обновить',
+  'gitView.list.title': 'Список',
   'gitView.graph.title': 'Граф',
   'gitView.integrate.checking': 'Проверка…',
   'gitView.integrate.cherryPickAbortedToast': 'Cherry-pick прерван',
@@ -1680,6 +1688,8 @@ export const dict: Record<I18nKey, string> = {
   'walkthrough.export.menuAria': 'Экспортировать разбор',
   'walkthrough.blocked.noModel.title': 'Нет доступной малой модели',
   'walkthrough.blocked.noModel.description': 'Войдите в провайдер моделей, чтобы создать разбор.',
+  'walkthrough.blocked.trustRequired.title': 'Требуется доверие к папке',
+  'walkthrough.blocked.trustRequired.description': 'OpenChamber не может прочитать модели в {directory}, пока вы не доверите её конфигурацию. Доверьте папку, затем проверьте снова.',
   'walkthrough.blocked.emptyDiff.title': 'Нечего разбирать',
   'walkthrough.blocked.emptyDiff.description': 'В этой области пока нет изменений.',
   'walkthrough.blocked.contextTooSmall.title': 'Этот diff слишком велик для текущей модели',
@@ -4196,6 +4206,7 @@ export const dict: Record<I18nKey, string> = {
   'sessions.scheduledTasks.editor.worktree.hint': 'Каждое выполнение получает собственный ворктрей и ветку.',
   'sessions.scheduledTasks.editor.check.label': 'Запускать только если',
   'sessions.scheduledTasks.editor.check.hint': 'Выполняет эту команду в папке проекта перед каждым прогоном. Если она ничего не выводит или завершается с кодом 1, прогон пропускается. Иначе её вывод добавляется к запросу.',
+  'sessions.scheduledTasks.editor.checkOnChange.label': 'Пропускать, если вывод не изменился с последнего отправленного промпта',
   'sessions.scheduledTasks.editor.worktree.baseBranch.label': 'Исходная ветка',
   'sessions.scheduledTasks.editor.worktree.cleanup.label': 'Удалять ворктрей после выполнения',
   'sessions.scheduledTasks.editor.worktree.cleanup.hint': 'Ворктрей и его ветка удаляются по завершении выполнения.',

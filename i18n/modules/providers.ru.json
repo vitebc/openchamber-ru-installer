@@ -99,6 +99,7 @@
  "settings.providers.accounts.checkRenew": "Проверить / продлить",
  "settings.providers.accounts.checkRenewAria": "Проверить и продлить вход в {account}",
  "settings.providers.accounts.signInAgain": "Войти снова",
+ "settings.providers.accounts.claudeSignedOut": "Вход в Claude Code не выполнен. Выполните `claude auth login` в терминале.",
  "settings.providers.accounts.signInAgainFor": "Войти снова в {account}",
  "settings.providers.accounts.renew.renewed": "Вход продлён.",
  "settings.providers.accounts.renew.needsSignIn": "Срок входа истёк. Войдите снова.",

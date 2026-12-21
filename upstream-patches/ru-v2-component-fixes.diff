@@ -1,5 +1,5 @@
 diff --git a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-index 6c8893616e..f20770daf3 100644
+index 54261649ba..6f78c16368 100644
 --- a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
 +++ b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
 @@ -222,8 +222,8 @@ export function DesktopHostSwitcherDialog({
@@ -380,10 +380,10 @@ index 17074f913e..9442440f8b 100644
      }
    } finally {
 diff --git a/packages/ui/src/sync/session-ui-store.ts b/packages/ui/src/sync/session-ui-store.ts
-index e81e5aa92a..6a550b7eef 100644
+index a4c23edf24..d2f47a92d1 100644
 --- a/packages/ui/src/sync/session-ui-store.ts
 +++ b/packages/ui/src/sync/session-ui-store.ts
-@@ -2115,11 +2115,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2110,11 +2110,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkFromMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")
@@ -401,7 +401,7 @@ index e81e5aa92a..6a550b7eef 100644
      }
    },
  
-@@ -2131,11 +2135,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2126,11 +2130,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkAfterMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")
@@ -420,10 +420,10 @@ index e81e5aa92a..6a550b7eef 100644
    },
  
 diff --git a/packages/ui/src/sync/sync-request-notifications.ts b/packages/ui/src/sync/sync-request-notifications.ts
-index 659b4e8d4a..77504c8e02 100644
+index 2cde3bfa95..1ab3f263f3 100644
 --- a/packages/ui/src/sync/sync-request-notifications.ts
 +++ b/packages/ui/src/sync/sync-request-notifications.ts
-@@ -14,6 +14,7 @@ import { getPermissionToastKey, showPermissionNeededToast } from "./permission-t
+@@ -15,6 +15,7 @@ import { getPermissionToastKey, showPermissionNeededToast } from "./permission-t
  import { type DirectoryEventBatch, getDirectoryEventState } from "./directory-event-batch"
  import { isViewedInCurrentSession } from "./viewed-sessions"
  import { resolveCachedSessionDirectory } from "./event-routing-index"
@@ -431,7 +431,7 @@ index 659b4e8d4a..77504c8e02 100644
  
  export const pendingFormToastIds = new Set<string>()
  
-@@ -46,7 +47,7 @@ export const openRequestFromToast = (sessionID: string, directory: string, reque
+@@ -47,7 +48,7 @@ export const openRequestFromToast = (sessionID: string, directory: string, reque
  export const formToastAction = (sessionID: string, directory: string, formID: string) => (
    sessionID === LOCATION_SCOPED_FORM_SESSION_ID
      ? undefined
@@ -440,7 +440,7 @@ index 659b4e8d4a..77504c8e02 100644
  )
  
  export const trimmedOrUndefined = (value: string | undefined): string | undefined => {
-@@ -111,7 +112,7 @@ export const notifyWaitingPage = (event: Extract<SyncEvent, { type: "openchamber
+@@ -113,7 +114,7 @@ export const notifyWaitingPage = (event: Extract<SyncEvent, { type: "openchamber
      id: `page-${sessionID}:${page.id}`,
      description: FORM_TOAST_DESCRIPTION,
      action: {

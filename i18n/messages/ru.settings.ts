@@ -13,6 +13,7 @@ import { firstPartyIntegrationsI18n } from './first-party-integrations.i18n';
 import { thirdPartyIntegrationI18n } from './third-party-integrations.i18n';
 import { extensionCatalogI18n } from './extension-catalog.i18n';
 import { extensionPowersI18n } from './extension-powers.i18n';
+import { sessionTitleModelSettingsI18n } from './session-title-model-settings.i18n';
 export const settingsDict = {
   'settings.openchamber.visual.field.attachmentSaveMode': 'Сохранять вложения как файлы',
   'settings.openchamber.visual.field.attachmentSaveMode.none': 'Не сохранять',
@@ -985,6 +986,9 @@ export const settingsDict = {
   'settings.skills.sidebar.mcpSkillsInfo': 'Позволяет подключённым MCP-серверам предлагать агентам навыки. Сервер, который предлагает навыки, перестаёт добавлять собственные инструкции в промпт. Экспериментальная возможность в OpenCode.',
   'settings.mcp.grid.mcpApps': 'MCP-приложения с серверов',
   'settings.mcp.grid.mcpAppsInfo': 'Показывает интерактивное представление, которое MCP-сервер прикрепляет к инструменту под его вызовом в чате. Представление может вызывать инструменты этого сервера, запрашивая разрешение так же, как это сделал бы агент. Экспериментально в OpenCode.',
+  'settings.mcp.grid.switchRuntimeOnly': 'Оставлять переключатели MCP в чате временными',
+  'settings.mcp.grid.switchRuntimeOnlyScope': 'Действует для переключателей MCP в статусе работы во всём этом OpenChamber — независимо от выбранных здесь машины или проекта.',
+  'settings.mcp.grid.switchRuntimeOnlyInfo': 'Переключатели MCP в панели статуса работы подключают или отключают сервер только в запущенном OpenCode, как и собственный переключатель OpenCode. Ваши файлы конфигурации остаются как есть, поэтому после перезапуска OpenCode каждый сервер снова включается или выключается, как указано в его конфигурации.',
   'settings.skills.sidebar.blockedByPolicy': 'Заблокировано',
   'settings.skills.sidebar.blockedByPolicyHint': 'Политика в конфигурации OpenCode блокирует этот skill, поэтому агенты не могут его использовать.',
   'settings.skills.sidebar.switchedOff': 'Выкл',
@@ -1525,6 +1529,7 @@ export const settingsDict = {
   'settings.openchamber.keyboardShortcuts.action.toggle_context_panel_expanded.label': 'Развернуть или свернуть панель',
   'settings.openchamber.keyboardShortcuts.action.add_selection_to_chat.label': 'Добавить выделение в чат',
   'settings.openchamber.keyboardShortcuts.action.toggle_sidebar.label': 'Переключить боковую панель',
+  'settings.openchamber.keyboardShortcuts.action.toggle_work_status.label': 'Переключить панель статуса работы',
     'settings.openchamber.keyboardShortcuts.action.switch_session_tab.label': 'Переключить вкладку сессии',
   'settings.openchamber.keyboardShortcuts.action.switch_session_tab.suffix': ' + 1…9',
   'settings.openchamber.keyboardShortcuts.action.switch_context_surface.label': 'Переключить поверхность панели контекста',
@@ -2354,10 +2359,13 @@ export const settingsDict = {
   'settings.notifications.page.events.subtaskLabel': 'Завершение работы сабагента',
   'settings.notifications.page.events.errorAria': 'Ошибки агента',
   'settings.notifications.page.events.errorLabel': 'Ошибки агента',
+  'settings.notifications.page.events.subagentErrorsAria': 'Ошибки субагента',
+  'settings.notifications.page.events.subagentErrorsLabel': 'Ошибки субагента',
   'settings.notifications.page.events.questionAria': 'Вопросы агента',
   'settings.notifications.page.events.questionLabel': 'Вопросы агента',
   'settings.notifications.page.template.title': 'Шаблоны уведомлений',
   'settings.notifications.page.template.variablesLabel': 'Переменные:',
+  'settings.notifications.page.template.machineNameInfo': '{machine_name} — имя машины, на которой выполняется сессия, как его показывает боковая панель. Для сессий на этом компьютере оно пустое.',
   'settings.notifications.page.template.event.completion': 'завершение',
   'settings.notifications.page.template.event.subtask': 'Завершение работы сабагента',
   'settings.notifications.page.template.event.error': 'ошибка',
@@ -2580,8 +2588,8 @@ export const settingsDict = {
   'settings.openchamber.visual.section.sessionAssistance': 'Помощь в сессии',
   'settings.openchamber.visual.section.reasoning': 'Рассуждения',
   'settings.openchamber.visual.field.animatedActivityIndicators': 'Анимированные индикаторы работы',
-  'settings.openchamber.visual.field.animatedActivityIndicatorsAria': 'Показывать анимированный спиннер для запущенных сессий',
-  'settings.openchamber.visual.field.animatedActivityIndicatorsInfo': 'У выполняющихся сессий вместо статичной иконки статуса показывается спиннер. Спиннер обновляется 4 раза в секунду и потребляет больше энергии, чем иконка. Эта анимация воспроизводится, даже если включён параметр «Уменьшить движение».',
+  'settings.openchamber.visual.field.animatedActivityIndicatorsAria': 'Показывать движущийся индикатор выполнения у запущенных сессий',
+  'settings.openchamber.visual.field.animatedActivityIndicatorsInfo': 'У активных сессий и действий проекта отображаются анимированные значки статуса. Пока агент работает, текст текущего статуса в чате переливается. Эти анимации движутся непрерывно и расходуют больше энергии, чем статичные. Они воспроизводятся, даже когда включён параметр «Уменьшить движение».',
   'settings.openchamber.visual.section.messageAppearance': 'Внешний вид сообщений',
   'settings.openchamber.visual.section.composer': 'Композер',
   'settings.openchamber.visual.section.userMessageRendering': 'Отображение сообщений пользователя',
@@ -2631,6 +2639,9 @@ export const settingsDict = {
   'settings.openchamber.visual.field.chatFontSize': 'Размер шрифта чата',
   'settings.openchamber.visual.field.chatFontSizePercentageAria': 'Размер шрифта чата в процентах',
   'settings.openchamber.visual.actions.resetChatFontSizeAria': 'Сбросить размер шрифта чата',
+  'settings.openchamber.visual.field.chatLineHeight': 'Высота строки чата',
+  'settings.openchamber.visual.field.chatLineHeightPercentageAria': 'Высота строки чата в процентах',
+  'settings.openchamber.visual.actions.resetChatLineHeightAria': 'Сбросить высоту строки чата',
   'settings.openchamber.visual.field.terminalFontSize': 'Размер шрифта терминала',
   'settings.openchamber.visual.field.terminalShell': 'Оболочка терминала',
   'settings.openchamber.visual.field.terminalShellAria': 'Выберите оболочку терминала',
@@ -3056,4 +3067,5 @@ export const settingsDict = {
   'settings.agents.sidebar.toast.enableFailed': 'Не удалось включить агента: не получилось записать его файл конфигурации',
   'settings.openchamber.keyboardShortcuts.action.search_prompt_history.label': 'Поиск по истории промптов',
 
+  ...sessionTitleModelSettingsI18n.ru,
 } as const;

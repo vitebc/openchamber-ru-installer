@@ -149,6 +149,10 @@ const required = [
   // v2.11.0
   'settings.voice.page.provider.opencode',
   'sessions.sidebar.sessionDialogs.worktree.unpushedSubmodulesWarning',
+  // v2.11.1
+  'chat.pinnedRow.title',
+  'sessions.scheduledTasks.projects.withTasks',
+  'settings.openchamber.defaults.titleModel.title',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {
