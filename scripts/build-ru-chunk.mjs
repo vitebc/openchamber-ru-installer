@@ -153,6 +153,10 @@ const required = [
   'chat.pinnedRow.title',
   'sessions.scheduledTasks.projects.withTasks',
   'settings.openchamber.defaults.titleModel.title',
+  // v2.11.2
+  'lead.squad.attempt',
+  'tour.replay',
+  'chat.workStatus.list.showMore',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

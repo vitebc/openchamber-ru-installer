@@ -2680,6 +2680,7 @@ export const settingsDict = {
   'settings.openchamber.visual.field.userMessageRenderingAria': 'Отображение сообщений пользователя: {option}',
   'settings.openchamber.visual.field.mermaidRenderingAria': 'Отображение Mermaid: {option}',
   'settings.openchamber.visual.field.diffLayoutAria': 'Раскладка Diff: {option}',
+  'settings.openchamber.visual.field.leadModelApproval': 'Спрашивать перед выбором моделей в режиме лида',
   'settings.openchamber.visual.field.sessionRecap': 'Создавать краткий итог сессии',
   'settings.openchamber.visual.field.sessionRecapAria': 'Создавать краткий итог после завершения работы агента',
   'settings.openchamber.visual.field.sessionSuggestion': 'Предлагать следующее сообщение пользователя',

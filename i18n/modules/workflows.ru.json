@@ -41,6 +41,7 @@
  "settings.openchamber.tools.field.agentWorkflowTool": "Инструмент воркфлоу",
  "settings.openchamber.tools.field.agentWorkflowToolAria": "Инструмент воркфлоу",
  "settings.openchamber.tools.field.agentWorkflowToolSummary": "Распределяет крупные задачи между многими агентами в фоне. Каждый прогон ждёт вашего утверждения, если вы не разрешили запускать их самостоятельно.",
+ "settings.openchamber.visual.section.leads": "Лиды",
  "settings.openchamber.tools.field.leadCompaction": "Сокращать спящих лидов",
  "settings.openchamber.tools.field.leadCompactionSummary": "OpenChamber сокращает длинный разговор лида, когда лид простаивает дольше, чем живёт кэш провайдера. Если это выключить, прекратится только это; OpenCode по-прежнему сжимает разговор, заполнивший окно контекста.",
  "settings.openchamber.tools.field.leadCompactionAria": "Сокращать спящих лидов",

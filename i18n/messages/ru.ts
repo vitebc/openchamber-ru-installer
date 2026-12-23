@@ -1,4 +1,5 @@
 import type { I18nKey } from './en';
+import { tourI18n } from './tour.i18n';
 import { settingsDict } from './ru.settings';
 import { linearIssuePickerI18n } from './linear-issue-picker.i18n';
 import { machineWorkI18n } from './machine-work.i18n';
@@ -41,6 +42,7 @@ import { scheduledTaskProjectsI18n } from './scheduled-task-projects.i18n';
 import { machineUsageI18n } from './machine-usage.i18n';
 import { openCodeProxyI18n } from './opencode-proxy.i18n';
 import { workStatusAccountsI18n } from './work-status-accounts.i18n';
+import { workStatusLayoutI18n } from './work-status-layout.i18n';
 import { compactionSettingsI18n } from './compaction-settings.i18n';
 import { usageAccountSourceI18n } from './usage-account-source.i18n';
 import { heapSnapshotI18n } from './heap-snapshot.i18n';
@@ -71,6 +73,7 @@ import { sidebarSectionsI18n } from './sidebar-sections.i18n';
 import { worktreeArchiveI18n } from './worktree-archive.i18n';
 import { operatorChildrenI18n } from './operator-children.i18n';
 import { leadI18n } from './lead.i18n';
+import { squadI18n } from './squad.i18n';
 import { syncedItemsI18n } from './synced-items.i18n';
 import { omniSearchI18n } from './omni-search.i18n';
 import { overviewI18n } from './overview.i18n';
@@ -243,6 +246,7 @@ export const dict: Record<I18nKey, string> = {
   'gitView.publish.cancelled': 'Отправка отменена. Ничего не отправлено.',
   'gitView.publish.succeeded': 'Отправлено',
   ...linearIssuePickerI18n.ru,
+  ...tourI18n.ru,
   ...machineWorkI18n.ru,
   ...referencePickerI18n.ru,
   ...repositoryDiscussionsI18n.ru,
@@ -283,6 +287,7 @@ export const dict: Record<I18nKey, string> = {
   ...machineUsageI18n.ru,
   ...openCodeProxyI18n.ru,
   ...workStatusAccountsI18n.ru,
+  ...workStatusLayoutI18n.ru,
   ...compactionSettingsI18n.ru,
   ...usageAccountSourceI18n.ru,
   ...heapSnapshotI18n.ru,
@@ -311,6 +316,7 @@ export const dict: Record<I18nKey, string> = {
   ...worktreeArchiveI18n.ru,
   ...operatorChildrenI18n.ru,
   ...leadI18n.ru,
+  ...squadI18n.ru,
   ...syncedItemsI18n.ru,
   ...omniSearchI18n.ru,
   ...overviewI18n.ru,
@@ -3088,6 +3094,8 @@ export const dict: Record<I18nKey, string> = {
   'chat.modelControls.customPrompt': 'Пользовательский промпт',
   'chat.modelControls.selectModel': 'Выбрать модель',
   'chat.modelControls.thinking': 'Рассуждение',
+  'chat.modelControls.copyId': 'Копировать ID модели',
+  'chat.modelControls.idCopied': 'ID модели скопирован',
   'chat.modelControls.inheritedVariantTooltip': 'Мышление: {variant}, по умолчанию для этой модели',
   'chat.modelControls.rememberedVariantTooltip': 'Мышление: {variant}, последний раз с этой моделью',
   'chat.modelControls.default': 'По умолчанию',
@@ -3863,14 +3871,11 @@ export const dict: Record<I18nKey, string> = {
   'chat.workStatus.subagent.needsPermission': 'нуждается в разрешении',
   'chat.workStatus.subagent.askedQuestion': 'задал вопрос',
   'chat.workStatus.section.contextBreakdown': 'Источники контекста',
-  'chat.workStatus.breakdown.skills': 'Навыки',
   'chat.workStatus.breakdown.pinnedNote': 'заметка',
   'chat.workStatus.breakdown.unpin': 'Открепить от контекста',
   'chat.workStatus.breakdown.pinnedPlan': 'план',
-  'chat.workStatus.breakdown.memory': 'Память агента',
   'chat.workStatus.breakdown.pinnedKnowledgeSingle': 'Закреплено: {count}',
   'chat.workStatus.breakdown.pinnedKnowledgePlural': 'Закреплено: {count}',
-  'chat.workStatus.breakdown.mcp': 'MCP-серверы',
   'chat.workStatus.action.openChanges': 'Открыть изменения',
   'chat.workStatus.action.openGit': 'Открыть панель Git',
   'chat.workStatus.action.openPr': 'Открыть pull request',
