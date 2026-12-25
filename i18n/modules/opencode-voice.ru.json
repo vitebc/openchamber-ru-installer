@@ -10,5 +10,6 @@
  "settings.voice.opencode.noTranscriptionModels": "Ни у одного из ваших провайдеров нет модели транскрипции. Подключите подходящего провайдера в разделе «Настройки → Провайдеры».",
  "settings.voice.opencode.unsupported": "Требуется OpenCode 2.6 или новее и актуальный OpenChamber на этом сервере. Обновите их или выберите другой источник.",
  "settings.voice.opencode.enterprise": "Отключено в корпоративном режиме: озвучивание и диктовка остаются на этой машине. Выберите локальный источник.",
+ "settings.voice.opencode.unreadableResponse": "OpenCode не удалось прочитать ответ от {model}. Попробуйте ещё раз или выберите другую модель в разделе «Настройки → Голос».",
  "chat.messageBody.tts.readFailed": "Не удалось прочитать текст вслух"
 }

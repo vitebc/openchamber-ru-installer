@@ -72,6 +72,7 @@
  "sessions.sidebar.sections.template.blank": "Свой…",
  "sessions.sidebar.sections.state.running": "Выполняется",
  "sessions.sidebar.sections.state.needsAnswer": "Нужен ответ",
+ "sessions.sidebar.sections.state.waitingOnYou": "Ждёт вас",
  "sessions.sidebar.sections.state.unread": "Не прочитано",
  "sessions.sidebar.sections.state.failed": "С ошибкой",
  "sessions.sidebar.sections.state.looksDone": "Похоже, готово",

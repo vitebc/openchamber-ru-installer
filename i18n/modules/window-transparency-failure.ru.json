@@ -1,0 +1,4 @@
+{
+ "windowTransparencyFailure.title": "Прозрачность окна отключена",
+ "windowTransparencyFailure.description": "В прошлый раз OpenChamber не открылся, когда прозрачность была включена. Включить её снова можно в разделе «Настройки → Внешний вид»."
+}

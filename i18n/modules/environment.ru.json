@@ -17,6 +17,9 @@
  "settings.environment.editor.remove": "Удалить",
  "settings.environment.editor.removeAria": "Удалить {name}",
  "settings.environment.editor.invalidName": "Используйте буквы, цифры и подчёркивания, и не начинайте с цифры.",
+ "settings.environment.editor.nameTooLong": "Используйте не более {max} символов.",
+ "settings.environment.editor.reservedName": "Это имя зарезервировано. Выберите другое.",
+ "settings.environment.editor.valueTooLong": "Значение может содержать не более {max} символов.",
  "settings.environment.editor.loadFailed": "Не удалось прочитать сохранённые переменные. Откройте настройки заново, чтобы попробовать ещё раз.",
  "settings.environment.editor.saveFailed": "Не удалось сохранить переменную.",
  "settings.projects.environment.title": "Окружение",
@@ -38,5 +41,13 @@
  "settings.projects.environment.status.outputTooLarge": "Последний запуск вывел слишком много и был остановлен. Ничего из него не применено.",
  "settings.projects.environment.status.failed": "Последний запуск не удался. Ничего из него не применено.",
  "settings.environment.secrets.label": "Сохранённые секреты",
- "settings.environment.secrets.info": "Сохранены с карточки секретов агента. Их получают только команды, которые вы подтверждаете на этой карточке."
+ "settings.environment.secrets.info": "Сохранённые из карточки секретов агента или добавленные здесь значения больше никогда не показываются. Их получают только команды, которые вы подтверждаете на этой карточке.",
+ "settings.environment.secrets.empty": "Сохранённых секретов пока нет.",
+ "settings.environment.secrets.nameAria": "Название секрета",
+ "settings.environment.secrets.valueAria": "Значение секрета",
+ "settings.environment.secrets.saveFailed": "Не удалось сохранить секрет.",
+ "settings.environment.secrets.alreadySaved": "{name} уже сохранён. Чтобы изменить его, используйте «Заменить значение» рядом с названием.",
+ "settings.environment.secrets.insecureNote": "Это окно подключается к OpenChamber по незашифрованному HTTP, поэтому не может добавить или заменить секрет. Откройте OpenChamber по HTTPS, через ретранслятор или на компьютере, где он запущен.",
+ "settings.environment.secrets.connectionChanged": "Подключение к OpenChamber изменилось, поэтому секрет не был отправлен. Повторите попытку, когда список перезагрузится.",
+ "settings.environment.secrets.olderServerNote": "Этот сервер работает на старой версии OpenChamber, поэтому это окно не может добавить или заменить секрет. Обновите OpenChamber на компьютере, где он запущен."
 }

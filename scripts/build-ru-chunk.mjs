@@ -157,6 +157,9 @@ const required = [
   'lead.squad.attempt',
   'tour.replay',
   'chat.workStatus.list.showMore',
+  // v2.12.0
+  'windowTransparencyFailure.title',
+  'chat.chatInput.noProject',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

@@ -1,4 +1,12 @@
 {
+ "chat.video.generating": "Создание видео",
+ "chat.video.completed": "Видео готово",
+ "chat.video.cancelled": "Создание видео остановлено",
+ "chat.video.error": "Не удалось создать видео",
+ "chat.video.stopFailed": "Не удалось остановить создание видео.",
+ "chat.video.media": "Медиа",
+ "settings.openchamber.tools.videoModel.label": "Модель видео",
+ "settings.openchamber.tools.videoModel.empty": "Нет моделей видео у ваших провайдеров",
  "settings.openchamber.tools.field.agentImageTool": "Инструмент изображений для агентов",
  "settings.openchamber.tools.field.agentImageToolSummary": "Позволяет агентам генерировать и редактировать изображения с помощью выбранной вами модели, с оплатой её провайдеру.",
  "settings.openchamber.tools.field.agentImageToolAria": "Включить инструмент изображений для агентов",

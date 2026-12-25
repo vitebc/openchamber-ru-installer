@@ -58,7 +58,8 @@ for (const f of fs.readdirSync(DST)) {
 const main = fs.readdirSync(DST).filter((f) => {
   if (!f.endsWith('.js')) return false;
   try {
-    return fs.readFileSync(path.join(DST, f), 'utf8').includes('["en",');
+    const src = fs.readFileSync(path.join(DST, f), 'utf8');
+    return /\[["'`]en["'`]/.test(src);
   } catch {
     return false;
   }
@@ -67,21 +68,23 @@ if (main.length !== 1) fail(`expected one i18n runtime chunk, found ${main.lengt
 const mainPath = path.join(DST, main[0]);
 let src = fs.readFileSync(mainPath, 'utf8');
 
-// LOCALES tail: '…,"pl","ja","ru"]' -> '…,"pl","ja"]' (keep the closing bracket)
-if (!/,"ru"\]/.test(src)) fail('LOCALES strip regex not found');
-src = src.replace(/,"ru"\]/, ']');
+// LOCALES tail: '…,"pl","ja","ru"]' -> '…,"pl","ja"]' (keep the closing bracket).
+// v2.12+ puts string literals in backticks: '…,`pl`,`ja`,`ru`]'.
+if (!/,(["'`])ru\1\]/.test(src)) fail('LOCALES strip regex not found');
+src = src.replace(/,(["'`])ru\1\]/, ']');
 
 // LOCALE_LABEL_KEYS entry: ',ru:"common.language.russian"}' -> '}'
-const labelRe = /,ru:"common\.language\.russian"\}/;
+const labelRe = /,ru:(["'`])common\.language\.russian\1\}/;
 if (!labelRe.test(src)) fail('LOCALE_LABEL_KEYS strip regex not found');
 src = src.replace(labelRe, '}');
 
 // normalizeLocale branch: old builds carry the ternary
 // '<var>==="ru"||<var>.startsWith("ru-")?"ru":'; v2.7.3 builds carry the if
 // statement '<var>==="ru"||<var>.startsWith("ru-"))return"ru";' inside the
-// chain helper. Strip whichever form the fork build produced.
-const normTernary = /(\w+)==="ru"\|\|\1\.startsWith\("ru-"\)\?"ru":/;
-const normIf = /if\((\w+)==="ru"\|\|\1\.startsWith\("ru-"\)\)return"ru";?/;
+// chain helper. Strip whichever form the fork build produced (quotes may be
+// double quotes or v2.12+ backticks).
+const normTernary = /(\w+)===(["'`])ru\2\|\|\1\.startsWith\(\2ru-\2\)\?\2ru\2:/;
+const normIf = /if\((\w+)===(["'`])ru\2\|\|\1\.startsWith\(\2ru-\2\)\)return\2ru\2;?/;
 if (normTernary.test(src)) {
   src = src.replace(normTernary, '');
 } else if (normIf.test(src)) {
@@ -92,21 +95,22 @@ if (normTernary.test(src)) {
 
 // Dictionary loader branch: '<var>==="ru"?await <fn>(()=>import("./ru-*.js"),[]):' removed
 // (v2 shares vendor deps via __vite__mapDeps([...]); 1.x used empty [].)
-const loaderRe = /(\w+)==="ru"\?await (\w+)\(\(\)=>import\("\.\/ru-[^"]+"\),(?:__vite__mapDeps\(\[[0-9,]*\]\)|\[\])\):/;
+const loaderRe = /(\w+)===(["'`])ru\2\?await (\w+)\(\(\)=>import\("\.\/ru-[^"]+"\),(?:__vite__mapDeps\(\[[0-9,]*\]\)|\[\])\):/;
 if (!loaderRe.test(src)) fail('dictionary loader strip regex not found');
 src = src.replace(loaderRe, '');
 
 fs.writeFileSync(mainPath, src);
 
 // 3. Strip common.language.russian from every locale dictionary chunk.
-const localeRe = /^(en|de|es|fr|ja|ko|pl|pt-BR|tr|uk|zh-CN|zh-TW)-[^/]+\.js$/;
+const localeRe = /^(en|de|es|fr|it|gl|ja|ko|nl|pl|pt-BR|tr|uk|ar|he|zh-CN|zh-TW)-[^/]+\.js$/;
 let strippedLocales = 0;
 for (const f of fs.readdirSync(DST)) {
   if (!localeRe.test(f)) continue;
   const p = path.join(DST, f);
   let c = fs.readFileSync(p, 'utf8');
   if (c.includes('common.language.russian')) {
-    const re = /,"common\.language\.russian":"[^"]*"/g;
+    // Value may be double-quoted or (v2.12+) a backtick literal.
+    const re = /,"common\.language\.russian":\s*(["'`])(?:[^"'`\\]|\\.)*\1/g;
     if (!re.test(c)) fail(`${f}: cannot strip common.language.russian`);
     c = c.replace(re, '');
     fs.writeFileSync(p, c);

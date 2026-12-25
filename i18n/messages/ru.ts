@@ -30,6 +30,7 @@ import { partLoadFailedI18n } from './part-load-failed.i18n';
 import { updateCheckErrorsI18n } from './update-check-errors.i18n';
 import { secretRequestI18n } from './secret-request.i18n';
 import { folderGoneI18n } from './folder-gone.i18n';
+import { windowTransparencyFailureI18n } from './window-transparency-failure.i18n';
 import { questionsInChatI18n } from './questions-in-chat.i18n';
 import { sessionNoticesI18n } from './session-notices.i18n';
 import { settingsHintsI18n } from './settings-hints.i18n';
@@ -275,6 +276,7 @@ export const dict: Record<I18nKey, string> = {
   ...updateCheckErrorsI18n.ru,
   ...secretRequestI18n.ru,
   ...folderGoneI18n.ru,
+  ...windowTransparencyFailureI18n.ru,
   ...questionsInChatI18n.ru,
   ...sessionNoticesI18n.ru,
   ...settingsHintsI18n.ru,
@@ -817,6 +819,7 @@ export const dict: Record<I18nKey, string> = {
   'sessions.sidebar.activity.chatsEmpty': 'Чатов пока нет.',
   'sessions.sidebar.timeline.noSessionsYet': 'Сессий пока нет',
   'chat.chatInput.chooseProject': 'Выбрать проект',
+  'chat.chatInput.noProject': 'Нет проекта',
   'sessions.sidebar.header.projectDisplay.label': 'Показывать проекты',
   'sessions.sidebar.header.projectDisplay.all': 'Все проекты',
   'sessions.sidebar.header.listGrouping.label': 'Сессии',
@@ -994,8 +997,6 @@ export const dict: Record<I18nKey, string> = {
   'sessions.sidebar.dialogs.deleteFolder.withManySubfolders': '«{folderName}» будет удалена вместе с {count} вложенными папками. Сессии внутри не будут удалены.',
   'sessions.sidebar.dialogs.deleteFolder.withContentsNoSubfolders': '«{folderName}» будет удалена. Сессии внутри не будут удалены.',
   'sessions.sidebar.dialogs.deleteFolder.single': '«{folderName}» будет удалена безвозвратно.',
-  'sessions.sidebar.dialogs.deleteResult.singleFailedToDelete': 'Не удалось удалить {count} сессию.',
-  'sessions.sidebar.dialogs.deleteResult.manyFailedToDelete': 'Не удалось удалить {count} сессий.',
   'sessions.sidebar.dialogs.deleteResult.removedFromDate': 'Все сессии за {dateLabel} удалены.',
   'sessions.sidebar.dialogs.deleteResult.tryAgain': 'Пожалуйста, попробуйте ещё раз через минуту.',
   'sessions.sidebar.dialogs.worktreeDelete.descriptionNoLinked': 'Это удалит выбранный worktree.',
@@ -1018,6 +1019,7 @@ export const dict: Record<I18nKey, string> = {
   'sessions.sidebar.session.unshare.error': 'Не удалось отменить публикацию сессии',
   'sessions.sidebar.session.delete.success': 'Сессия удалена',
   'sessions.sidebar.session.delete.error': 'Не удалось удалить сессию',
+  'sessions.sidebar.session.delete.undo': 'Отменить',
   'sessions.sidebar.session.archive.success': 'Сессия архивирована',
   'sessions.sidebar.session.archive.undo': 'Отменить',
   'sessions.sidebar.session.archive.error': 'Не удалось архивировать сессию',
@@ -1073,7 +1075,6 @@ export const dict: Record<I18nKey, string> = {
   'sessions.sidebar.folderItem.deleteArchivedInFolderAria': 'Удалить архивные сессии в папке {folderName}',
   'sessions.sidebar.folderItem.deleteFolderAria': 'Удалить папку {folderName}',
   'sessions.sidebar.folderItem.emptyFolder': 'Пустая папка',
-  'sessions.sidebar.sessionDialogs.ok': 'ОК',
   'sessions.sidebar.sessionDialogs.linkedSessionSingle': 'Связанная сессия',
   'sessions.sidebar.sessionDialogs.linkedSessionPlural': 'Связанные сессии',
   'sessions.sidebar.sessionDialogs.delete.note': 'Каталоги worktree остаются нетронутыми. Подсессии, связанные с выбранными сессиями, также будут удалены.',
@@ -2797,7 +2798,9 @@ export const dict: Record<I18nKey, string> = {
   'chat.questionCard.noLongerPending': 'Этот вопрос больше не ждёт ответа.',
   'chat.questionCard.tryAgain': 'Пожалуйста, попробуйте ещё раз через минуту.',
   'chat.textSelection.toast.noProject': 'Для этой сессии не найден проект',
+  'chat.textSelection.toast.remoteNotesUnavailable': 'Здесь нет подходящего проекта, куда можно сохранить эту заметку',
   'chat.textSelection.toast.addToNotesFailed': 'Не удалось добавить в заметки',
+  'chat.textSelection.toast.addToNotesTooLong': 'Выделенный фрагмент длиннее {limit} символов. Выделите меньше текста.',
   'chat.textSelection.toast.addToNotesSuccess': 'Выделенный текст добавлен в заметки',
   'chat.textSelection.toast.addToNotesSummaryFailed': 'Не удалось составить сводку, выделенный текст добавлен в заметки',
   'chat.textSelection.actions.read': 'Прочитать',
@@ -2866,6 +2869,7 @@ export const dict: Record<I18nKey, string> = {
   'chat.messageBody.tts.stopSpeaking': 'Остановить озвучивание',
   'chat.messageBody.tts.readAloud': 'Читать вслух',
   'chat.messageBody.tts.readAloudWithProvider': 'Читать вслух (голос {provider})',
+  'chat.messageBody.tts.nothingToRead': 'Нечего читать вслух. Блоки кода и ссылки пропускаются.',
   'planView.tts.readAloud': 'Читать план вслух',
   'planView.tts.stopSpeaking': 'Остановить озвучивание',
   'filesView.tts.readAloud': 'Читать файл вслух',
@@ -2957,6 +2961,9 @@ export const dict: Record<I18nKey, string> = {
   'chat.chatInput.toast.imagesSentAsPathsForTextModel': '{model} не умеет читать изображения. Сообщение передаст ему путь к файлу для {files}.',
   'chat.chatInput.toast.textModelImageSaveFailed': 'Не удалось сохранить {files}, чтобы агент мог их открыть. Сообщение не отправлено. Попробуйте снова или выберите модель, которая умеет читать эти файлы.',
   'chat.chatInput.toast.imageCopySaveFailed': 'Не удалось сохранить {files}.',
+  'chat.chatInput.uploading': 'Загрузка',
+  'chat.chatInput.toast.fileSaveFailed': 'Не удалось загрузить {files}. Попробуйте ещё раз.',
+  'chat.chatInput.toast.uploadLimit': 'Сервер отклонил загрузку (413). Выберите файл поменьше или увеличьте ограничение загрузки на сервере или обратном прокси.',
   'chat.chatInput.toast.someFilesSkipped': 'Некоторые файлы были пропущены:\n{summary}',
   'chat.chatInput.toast.sharedFileTooLarge': 'слишком большой',
   'chat.chatInput.toast.sharedFileBatchLimit': 'лимит размера отправки',
@@ -3665,6 +3672,7 @@ export const dict: Record<I18nKey, string> = {
   'updateDialog.fallback.runAsRoot': 'Запустите на сервере от имени root:',
   'updateDialog.error.npmPermissionDenied': 'Не удалось записать в {directory}.',
   'updateDialog.desktopHostInstall': 'Доступен OpenChamber {version}. Обновите его на компьютере, где он запущен.',
+  'updateDialog.containerInstall': 'Доступна OpenChamber {version}. Этот сервер работает в контейнере, и OpenChamber не может подтвердить, что после обновления он снова запустится. Обновите его с компьютера, на котором запущен контейнер: загрузите или соберите образ с новой версией и пересоздайте контейнер. Если OpenChamber был установлен внутри контейнера с помощью менеджера пакетов, установите новую версию этим менеджером через docker exec, а затем выполните docker restart.',
   'updateDialog.openCodeTooOld': 'OpenChamber {version} требует OpenCode {required}. На этом сервере установлен {current}. Сначала обновите OpenCode.',
   'updateDialog.actions.copyCommand': 'Копировать команду',
   'updateDialog.actions.copied': 'Скопировано!',
@@ -3812,6 +3820,7 @@ export const dict: Record<I18nKey, string> = {
   'contextFileOpen.failure.tooLargeSize': 'Больше {limit} · {size}',
   'contextFileOpen.failure.missing': '{name} не найден',
   'contextFileOpen.failure.unreadable': 'Не удалось открыть {name}',
+  'contextFileOpen.failure.ambiguous': 'С {name} совпадает несколько файлов',
   'quota.window.5h': '5 часов',
   'quota.reset.inDuration': 'через {duration}',
   'quota.reset.lessThanMinute': 'меньше минуты',

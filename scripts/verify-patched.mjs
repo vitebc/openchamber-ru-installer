@@ -36,23 +36,32 @@ function checkSyntax(file) {
   }
 }
 
-const main = fs.readdirSync(dir).filter((f) => {
+const mainCandidates = fs.readdirSync(dir).filter((f) => {
   if (!f.endsWith('.js')) return false;
   try {
-    return fs.readFileSync(path.join(dir, f), 'utf8').includes('["en",');
+    const src = fs.readFileSync(path.join(dir, f), 'utf8');
+    return /\[["'`]en["'`]/.test(src);
   } catch {
     return false;
   }
 });
+let main = mainCandidates;
+if (main.length > 1) {
+  // Other chunks may carry an unrelated `en` array (e.g. an Intl list or the
+  // easter-egg locale set); the dictionary runtime is the one with `{dict:`.
+  const withLoader = mainCandidates.filter((f) =>
+    fs.readFileSync(path.join(dir, f), 'utf8').includes('{dict:'));
+  if (withLoader.length === 1) main = withLoader;
+}
 if (main.length !== 1) fail(`expected one i18n runtime chunk, found ${main.length}`);
 const mainSrc = fs.readFileSync(path.join(dir, main[0]), 'utf8');
 checkSyntax(path.join(dir, main[0]));
 
 const checks = [
-  ['LOCALES contains ru', /"ru"\]/.test(mainSrc)],
-  ['LOCALE_LABEL_KEYS has ru', /ru:"common\.language\.russian"/.test(mainSrc)],
-  ['normalizeLocale has ru branch', /startsWith\("ru-"\)\?"ru"|startsWith\("ru-"\)\)+return"ru"/.test(mainSrc)],
-  ['loader imports ru chunk', /import\("\.\/ru-ruinstaller\.js"\)/.test(mainSrc)],
+  ['LOCALES contains ru', /["'`]ru["'`]\]/.test(mainSrc)],
+  ['LOCALE_LABEL_KEYS has ru', /ru:["'`]common\.language\.russian["'`]/.test(mainSrc)],
+  ['normalizeLocale has ru branch', /startsWith\(["'`]ru-["'`]\)\?["'`]ru["'`]|startsWith\(["'`]ru-["'`]\)\)+return["'`]ru["'`]/.test(mainSrc)],
+  ['loader imports ru chunk', /import\(["'`]\.\/ru-ruinstaller\.js["'`]\)/.test(mainSrc)],
 ];
 for (const [name, ok] of checks) {
   if (!ok) fail(`runtime chunk missing: ${name}`);

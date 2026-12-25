@@ -66,7 +66,9 @@ function findMainChunk(assetsDir) {
   const names = fs.readdirSync(assetsDir).filter((n) => n.endsWith('.js'));
   const byContent = names.filter((n) => {
     try {
-      return fs.readFileSync(path.join(assetsDir, n), 'utf8').includes('["en",');
+      const src = fs.readFileSync(path.join(assetsDir, n), 'utf8');
+      // v2.12+ minifies with backtick string literals; older builds use double quotes.
+      return /\[["'`]en["'`]/.test(src);
     } catch {
       return false;
     }
@@ -106,39 +108,43 @@ function patchRuntime(runtimePath, ruChunkName) {
   const name = path.basename(runtimePath);
   let src = fs.readFileSync(runtimePath, 'utf8');
 
-  // 1. LOCALES array: add 'ru' (generic — the only array starting with ["en" that holds locales).
-  if (!src.includes('"ru"]')) {
-    const m = src.match(/(\["en"[^\]]*)(\])/);
+  // 1. LOCALES array: add 'ru' (generic — the only array starting with ["en" / [`en`] that holds locales).
+  if (!/["'`]ru["'`]\]/.test(src)) {
+    const m = src.match(/\[(["'`])en\1[^\]]*\]/);
     if (!m) throw new Error(`${name}: LOCALES array not found`);
-    src = src.replace(m[0], `${m[1]},"ru"${m[2]}`);
+    const q = m[1];
+    src = src.replace(m[0], `${m[0].slice(0, -1)},${q}ru${q}]`);
     log(`${name}: patched LOCALES`);
   } else {
     log(`${name}: LOCALES already patched`);
   }
 
   // 2. LOCALE_LABEL_KEYS: add ru -> common.language.russian (generic: last entry before } of the nL object).
-  if (!src.includes(`ru:"${RUSSIAN_LABEL_KEY}"`)) {
+  if (!/ru:["'`]common\.language\.russian["'`]/.test(src)) {
     // Find the nL object by its unique content (en -> common.language.english).
-    const nLRe = /(\{en:"common\.language\.english"[^}]*?)(\})/;
+    const nLRe = /\{en:(["'`])common\.language\.english\1[^}]*?\}/;
     const m = src.match(nLRe);
     if (!m) throw new Error(`${name}: LOCALE_LABEL_KEYS (nL) marker not found`);
-    src = src.replace(nLRe, (all, head, tail) => `${head},ru:"${RUSSIAN_LABEL_KEY}"${tail}`);
+    const q = m[1];
+    src = src.replace(nLRe, (all) => `${all.slice(0, -1)},ru:${q}${RUSSIAN_LABEL_KEY}${q}}`);
     log(`${name}: patched LOCALE_LABEL_KEYS`);
   } else {
     log(`${name}: LOCALE_LABEL_KEYS already patched`);
   }
 
   // 3. normalizeLocale: add the ru / ru-* branch as the last check before the default.
-  if (!src.includes('startsWith("ru-")')) {
+  if (!/startsWith\((["'`])ru-\1\)/.test(src)) {
     const ident = '[A-Za-z_$][\\w$]*';
+    const quoteOrIdent = `${ident}|["'\`][^"'\`]*["'\`]`;
     // v2.7.3 split the locale chain out of normalizeLocale: the chain became a
     // helper and normalizeLocale is now `return chain(value) ?? DEFAULT`. Map
     // ru in the wrapper so the fix does not depend on the chain's internals.
-    const wrapperRe = new RegExp(`function (${ident})\\((${ident})\\)\\{return (${ident})\\(\\2\\)\\?\\?(${ident})\\}`);
+    const wrapperRe = new RegExp(`function (${ident})\\((${ident})\\)\\{return (${ident})\\(\\2\\)\\?\\?(${quoteOrIdent})\\}`);
     const wm = src.match(wrapperRe);
     if (wm) {
       const chainStart = src.indexOf(`function ${wm[3]}(`);
-      if (chainStart < 0 || !src.slice(chainStart, chainStart + 6000).includes('startsWith("pl-")')) {
+      const chainHead = chainStart >= 0 ? src.slice(chainStart, chainStart + 6000) : '';
+      if (chainStart < 0 || !/startsWith\((["'`])pl-\1\)/.test(chainHead)) {
         throw new Error(`${name}: normalizeLocale wrapper does not reference the locale chain`);
       }
       src = src.replace(
@@ -146,10 +152,10 @@ function patchRuntime(runtimePath, ruChunkName) {
         `function ${wm[1]}(${wm[2]}){const n=${wm[2]}?String(${wm[2]}).toLowerCase().replace(/_/g,"-"):"";` +
         `if(n==="ru"||n.startsWith("ru-"))return"ru";return ${wm[3]}(${wm[2]})??${wm[4]}}`,
       );
-      if (!src.includes('startsWith("ru-")')) throw new Error(`${name}: normalizeLocale marker not found after attempted fix`);
+      if (!/startsWith\((["'`])ru-\1\)/.test(src)) throw new Error(`${name}: normalizeLocale marker not found after attempted fix`);
       log(`${name}: patched normalizeLocale (wrapper form)`);
     } else {
-      const funcRe = new RegExp(`function\\s+(${ident})\\s*\\((${ident})\\)[^{]*\\{[^}]*startsWith\\("pl-"\\)`, 's');
+      const funcRe = new RegExp(`function\\s+(${ident})\\s*\\((${ident})\\)[^{]*\\{[^}]*startsWith\\(["'\`]pl-["'\`]\\)`, 's');
       const funcM = src.match(funcRe);
       if (!funcM) throw new Error(`${name}: normalizeLocale function not found`);
       const arg = funcM[2];
@@ -160,7 +166,7 @@ function patchRuntime(runtimePath, ruChunkName) {
       const fallbackVar = fbM[1].match(/([$\w]+)$/) ? fbM[1].match(/([$\w]+)$/)[1] : fbM[1];
       const needle = `${fallbackVar}}function`;
       src = src.replace(needle, `${arg}==="ru"||${arg}.startsWith("ru-")?"ru":${fallbackVar}}function`);
-      if (!src.includes('startsWith("ru-")')) throw new Error(`${name}: normalizeLocale marker not found after attempted fix`);
+      if (!/startsWith\((["'`])ru-\1\)/.test(src)) throw new Error(`${name}: normalizeLocale marker not found after attempted fix`);
       log(`${name}: patched normalizeLocale`);
     }
   } else {
@@ -170,16 +176,17 @@ function patchRuntime(runtimePath, ruChunkName) {
   // 4. Dictionary loader chain: add the ru dynamic import as the last locale before the enDict fallback.
   const fallbackRe = /:\{dict:[\w$]+\}/;
   const fb = src.match(fallbackRe);
-  if (!fb && !src.includes('==="ru"?await')) throw new Error(`${name}: dictionary loader fallback not found`);
-  if (!src.includes('==="ru"?await')) {
+  const ruLoaderRe = /===(["'`])ru\1\?await/;
+  if (!fb && !ruLoaderRe.test(src)) throw new Error(`${name}: dictionary loader fallback not found`);
+  if (!ruLoaderRe.test(src)) {
     const beforeFallback = src.slice(0, src.indexOf(fb[0]));
     const lastBranchRe =
-      /(\w+)==="[^"]+"\?await (\w+)\(\(\)=>import\("\.\/[^"]+"\),(?:__vite__mapDeps\(\[[0-9,]*\]\)|\[\])\):[^:]*$/;
+      /(\w+)===(["'`])[^"'`]+\2\?await (\w+)\(\(\)=>import\("\.\/[^"]+"\),(?:__vite__mapDeps\(\[[0-9,]*\]\)|\[\])\):[^:]*$/;
     const tail = beforeFallback.slice(-800);
     const lm = tail.match(lastBranchRe) ?? beforeFallback.match(lastBranchRe);
     if (!lm) throw new Error(`${name}: dictionary loader last branch not found`);
     const lVar = lm[1];
-    const wrap = lm[2];
+    const wrap = lm[3];
     // .catch keeps startup alive if the chunk is gone (app auto-update wiped assets
     // while leaving the patched chunk behind; an unhandled import rejection used to
     // strand the UI on the loading screen forever).
@@ -240,17 +247,18 @@ function patchLocales(assetsDir) {
     const locale = name.replace(/^([a-z]{2}(-[A-Z]{2})?)-.*\.js$/, '$1');
     const file = path.join(assetsDir, name);
     let src = fs.readFileSync(file, 'utf8');
-    if (src.includes(`"${RUSSIAN_LABEL_KEY}"`)) {
+    if (src.includes(RUSSIAN_LABEL_KEY)) {
       log(`${name}: already patched`);
       continue;
     }
-    const re = /("common\.language\.japanese":\s*"[^"]*")/;
+    // v2.12+ puts dictionary values in backtick literals; older builds use double quotes.
+    const re = /"common\.language\.japanese":\s*(["'`])((?:[^"'`\\]|\\.)*)\1/;
     if (!re.test(src)) {
       log(`${name}: no common.language.japanese marker, skipping`);
       continue;
     }
     const val = RUSSIAN_PER_LOCALE[locale] ?? 'Russian';
-    const next = src.replace(re, `$1,"${RUSSIAN_LABEL_KEY}":"${val}"`);
+    const next = src.replace(re, (all, q) => `${all},"${RUSSIAN_LABEL_KEY}":${q}${val}${q}`);
     backup(file);
     fs.writeFileSync(file, next);
     log(`patched locale: ${name} (russian: ${val})`);

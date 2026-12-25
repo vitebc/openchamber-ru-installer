@@ -69,6 +69,7 @@
  "chat.toolPart.openchamber.action.secretRunDeclined": "Секреты отклонены",
  "chat.toolPart.openchamber.action.secretRunNotRun": "Не выполнено",
  "chat.toolPart.openchamber.action.secretForget": "Забыл сохранённые секреты",
+ "chat.toolPart.openchamber.action.secretList": "Показал сохранённые секреты",
  "chat.toolPart.openchamber.action.workflowCheck": "Проверил воркфлоу",
  "chat.toolPart.openchamber.action.workflowRun": "Предложил прогон воркфлоу",
  "chat.toolPart.openchamber.action.workflowStatus": "Проверен запуск workflow",
