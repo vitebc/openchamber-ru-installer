@@ -55,7 +55,7 @@ for (const f of fs.readdirSync(DST)) {
 
 // 2. Strip ru from the i18n runtime chunk (discovered by content: since v2.2
 // the useAppFontEffects chunk is only a preload manifest).
-const main = fs.readdirSync(DST).filter((f) => {
+const mainCandidates = fs.readdirSync(DST).filter((f) => {
   if (!f.endsWith('.js')) return false;
   try {
     const src = fs.readFileSync(path.join(DST, f), 'utf8');
@@ -64,6 +64,14 @@ const main = fs.readdirSync(DST).filter((f) => {
     return false;
   }
 });
+let main = mainCandidates;
+if (main.length > 1) {
+  // Other chunks may carry an unrelated `en` array (e.g. an Intl list or the
+  // easter-egg locale set); the dictionary runtime is the one with `{dict:`.
+  const withLoader = mainCandidates.filter((f) =>
+    fs.readFileSync(path.join(DST, f), 'utf8').includes('{dict:'));
+  if (withLoader.length === 1) main = withLoader;
+}
 if (main.length !== 1) fail(`expected one i18n runtime chunk, found ${main.length}`);
 const mainPath = path.join(DST, main[0]);
 let src = fs.readFileSync(mainPath, 'utf8');
