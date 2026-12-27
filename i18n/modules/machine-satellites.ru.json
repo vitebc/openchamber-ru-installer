@@ -4,7 +4,6 @@
  "settings.machines.satellite.state.removing": "Удаление",
  "settings.machines.satellite.title": "Проекты наготове",
  "settings.machines.satellite.info": "Эта машина клонирует каждый проект со своим входом в Git, обновляет его каждые 10 минут и перед началом сессии. Сессии там начинаются в новом ворктрее от ветки по умолчанию.",
- "settings.machines.satellite.empty": "Здесь нет проектов наготове",
  "settings.machines.satellite.unbind": "Больше не держать {project} наготове",
  "settings.machines.satellite.signIn": "Войти в {host} на {machine}",
  "settings.machines.satellite.state.ready": "Готов",

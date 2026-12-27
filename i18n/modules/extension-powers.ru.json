@@ -70,6 +70,5 @@
  "settings.extensions.service.needsConfiguration": "Требуется настройка: {message}",
  "settings.integrations.guest.secret.saved": "Сохранено. Введите новое, чтобы заменить.",
  "chat.composer.extensionMention.failed": "Не удалось прочитать {title} из {extension}. Уберите его или попробуйте снова.",
- "chat.uiBlocks.extensionBlock.unavailable": "Этому блоку нужно расширение, которое отключено или отсутствует.",
- "chat.selection.extensionActions": "Расширения"
+ "chat.uiBlocks.extensionBlock.unavailable": "Этому блоку нужно расширение, которое отключено или отсутствует."
 }

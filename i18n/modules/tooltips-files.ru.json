@@ -6,7 +6,6 @@
  "contextTooltips.files.downloadCopy": "Скачать копию этого файла",
  "contextTooltips.files.openOutside": "Открыть вне OpenChamber",
  "contextTooltips.files.excalidrawSettings": "Открыть расширение в разделе «Настройки»",
- "contextTooltips.files.showCodeForFile": "Показать этот файл как код",
  "contextTooltips.files.chooseSheet": "Выбрать лист",
  "contextTooltips.files.retrySave": "Попробовать сохранить снова",
  "contextTooltips.files.writeQuery": "Написать собственный SQL-запрос",

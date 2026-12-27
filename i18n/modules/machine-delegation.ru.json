@@ -3,7 +3,6 @@
  "chat.dispatchedSession.autoChoseMachine": "Наименее загруженная машина: {machine}",
  "chat.dispatchedSession.autoChoseThisComputer": "Наименее загруженная машина: этот компьютер",
  "sessions.sidebar.session.fromHub": "Запущена из {hub}. Её ответы отправляются агенту там.",
- "settings.machines.route.relay": "Ретранслятор · {address}",
  "settings.machines.slotsEdit": "Агентов одновременно…",
  "settings.machines.slotsEditTitle": "Агентов одновременно на {name}",
  "settings.machines.autoLocal.loadFailed": "Не удалось определить, можно ли отправлять работу на этот компьютер.",

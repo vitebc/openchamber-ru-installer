@@ -47,7 +47,7 @@
  "settings.environment.secrets.valueAria": "Значение секрета",
  "settings.environment.secrets.saveFailed": "Не удалось сохранить секрет.",
  "settings.environment.secrets.alreadySaved": "{name} уже сохранён. Чтобы изменить его, используйте «Заменить значение» рядом с названием.",
- "settings.environment.secrets.insecureNote": "Это окно подключается к OpenChamber по незашифрованному HTTP, поэтому не может добавить или заменить секрет. Откройте OpenChamber по HTTPS, через ретранслятор или на компьютере, где он запущен.",
+ "settings.environment.secrets.insecureNote": "Это окно подключается к OpenChamber по незашифрованному HTTP, поэтому не может добавить или заменить секрет. Используйте HTTPS или ретранслятор либо откройте localhost на компьютере, где запущен OpenChamber (в Docker работают только HTTPS или ретранслятор). HTTPS-прокси должен передавать X-Forwarded-Proto; если он не на этом компьютере или OpenChamber работает в Docker, также добавьте его адрес в OPENCHAMBER_TRUSTED_PROXIES.",
  "settings.environment.secrets.connectionChanged": "Подключение к OpenChamber изменилось, поэтому секрет не был отправлен. Повторите попытку, когда список перезагрузится.",
  "settings.environment.secrets.olderServerNote": "Этот сервер работает на старой версии OpenChamber, поэтому это окно не может добавить или заменить секрет. Обновите OpenChamber на компьютере, где он запущен."
 }

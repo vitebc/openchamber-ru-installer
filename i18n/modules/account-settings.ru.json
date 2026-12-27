@@ -9,7 +9,6 @@
  "settings.page.account.title": "Аккаунт",
  "settings.account.section.account": "Аккаунт OpenChamber",
  "settings.account.section.sync": "Синхронизация",
- "settings.account.sync.notYet": "Синхронизация пока недоступна.",
  "settings.account.info.server": "Аккаунт хранит сервер OpenChamber, к которому подключено это окно. Все окна, подключённые к нему, используют один и тот же аккаунт.",
  "settings.account.info.phone": "Этот телефон входит в аккаунт сам, отдельно от серверов, к которым подключается.",
  "settings.account.signedOut": "Вход не выполнен",

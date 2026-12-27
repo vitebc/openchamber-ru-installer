@@ -27,7 +27,6 @@
  "contextPanel.browser.devServers.machineOnlyApps": "Открывается в десктопном или мобильном приложении",
  "contextPanel.browser.machineLoopback.title": "{url} работает на {machine}",
  "contextPanel.browser.machineTunnelFailedHint": "{url} работает на {machine}, и соединение с ним открыть не удалось. Здесь ничего не показано с этого компьютера.",
- "chat.chatInput.machines.currentBranch": "{branch} (текущая ветка)",
  "contextPanel.browser.machinePreviewOnlyOnHub.title": "Dev-сервер на {machine} не открывается в этом браузере",
  "settings.machines.previewDomain": "Домен предпросмотра",
  "settings.machines.previewDomainFormat": "Введите отдельный HTTPS-домен без пути.",

@@ -3,8 +3,6 @@
  "sessions.sidebar.session.menuHint.rename": "Меняет название в боковой панели и во вкладках.",
  "sessions.sidebar.session.menuHint.aiRename": "Ваша Small Model прочитает разговор и предложит название.",
  "sessions.sidebar.session.menuHint.copyId": "Копирует ID, который OpenCode использует для этой сессии. Пригодится для CLI или сообщения об ошибке.",
- "sessions.sidebar.session.menuHint.pin": "Держит сессию вверху её списка.",
- "sessions.sidebar.session.menuHint.unpin": "Сессия снова будет сортироваться по последней активности.",
  "sessions.sidebar.session.menuHint.track": "Переносит в «В работе»: короткий список поверх всего остального для того, за чем вы следите прямо сейчас.",
  "sessions.sidebar.session.menuHint.trackPinned": "Закреплённые сессии не появляются в разделе «В работе». Чтобы это изменить, включите «Также в работе» для раздела «Закреплённые» в окне «Настроить разделы».",
  "sessions.sidebar.session.menuHint.trackPinnedTouch": "Включите «Закреплённые могут быть в работе» в меню отображения.",

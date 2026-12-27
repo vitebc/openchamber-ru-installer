@@ -14,7 +14,6 @@
  "contextTooltips.tracker.showThread": "Показать этот решённый тред",
  "contextTooltips.tracker.hideThread": "Скрыть этот решённый тред",
  "contextTooltips.tracker.cancelMerge": "Отменить ожидающий мерж",
- "contextTooltips.tracker.markReady": "Снять статус черновика",
  "contextTooltips.tracker.startOnTop": "Создать новую ветку на основе этого",
  "contextTooltips.tracker.mergeInto": "Смержить в {branch}",
  "contextTooltips.tracker.submitTo": "Отправить в {branch}",

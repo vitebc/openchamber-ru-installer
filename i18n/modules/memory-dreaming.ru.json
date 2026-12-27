@@ -4,7 +4,6 @@
  "settings.openchamber.tools.dreaming.aria": "Наводить порядок в памяти в фоновом режиме",
  "settings.openchamber.tools.dreamingModel.searchTitle": "Модель для наведения порядка в памяти",
  "settings.openchamber.tools.dreamingModel.default": "Модель по умолчанию",
- "settings.openchamber.tools.dreamingModel.thinking": "Уровень рассуждений при наведении порядка в памяти",
  "rightSidebar.contextNotesTodo.memory.dream.tidied": "Порядок наведён {date}",
  "rightSidebar.contextNotesTodo.memory.dream.nothing": "Проверено {date}: наводить порядок не нужно",
  "rightSidebar.contextNotesTodo.memory.dream.failed": "Наведение порядка {date} не завершилось",

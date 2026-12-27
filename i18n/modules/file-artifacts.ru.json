@@ -1,4 +1,5 @@
 {
+ "filesView.artifact.media.tooLarge": "Файл превышает лимит предпросмотра ({limit}).",
  "filesView.artifact.image.fit": "Вписать",
  "filesView.artifact.image.fitTitle": "Вписать изображение в панель",
  "filesView.artifact.image.actualTitle": "Показать изображение в настоящем размере",
@@ -13,7 +14,6 @@
  "filesView.artifact.table.rowsPlural": "{rows} строк · {columns} столбцов",
  "filesView.artifact.table.truncated": "Показаны первые {shown} из {total} строк",
  "filesView.artifact.table.empty": "В этом файле нет строк.",
- "filesView.artifact.binary.title": "Нет предпросмотра для этого файла",
  "filesView.artifact.binary.description": "OpenChamber не декодирует файлы такого типа. Скачайте его, чтобы открыть в другом приложении.",
  "filesView.artifact.binary.descriptionWithType": "OpenChamber не декодирует файлы {extension}. Скачайте его, чтобы открыть в другом приложении.",
  "filesView.artifact.pdf.pagesSingle": "{pages} страница",

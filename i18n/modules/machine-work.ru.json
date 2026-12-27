@@ -21,7 +21,6 @@
  "machineWork.send.sending": "Отправка на {machine}…",
  "machineWork.accountMachines.noRoute": "Ни один адрес этой машины не прошёл проверку безопасности. Откройте на ней OpenChamber и обновите его.",
  "machineWork.accountMachines.removed": "Удалено из этого списка",
- "settings.machines.route.relay": "Ретранслятор · {address}",
  "machineWork.accountMachines.refused": "{name} больше не впускает этот компьютер через ваш аккаунт. Возможно, его удалили из аккаунта или на нём выполнили выход.",
  "machineWork.accountMachines.connecting": "Подключение через ваш аккаунт",
  "machineWork.accountMachines.notConnected": "Ещё не подключено",

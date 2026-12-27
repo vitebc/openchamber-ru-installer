@@ -1,4 +1,6 @@
 {
+ "chat.videoViewer.share.ready": "Видео готово. Нажмите «Поделиться» ещё раз.",
+ "chat.videoViewer.share.failed": "Не удалось поделиться видео.",
  "chat.imageViewer.annotation.toggle": "Разметить",
  "chat.imageViewer.annotation.select": "Выбрать",
  "chat.imageViewer.annotation.pen": "Перо",

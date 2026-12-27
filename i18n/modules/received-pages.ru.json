@@ -19,7 +19,6 @@
  "chat.sharedPage.status.answeredElsewhere": "Ответ уже дан",
  "chat.sharedPage.status.cancelled": "Отозвано отправителем",
  "chat.sharedPage.status.missing": "Ссылка больше не работает",
- "chat.sharedPage.card.open": "Открыть",
  "chat.sharedPage.card.gone": "Эта страница больше здесь не хранится.",
  "chat.sharedPage.panel.sendFailed": "Ответ не отправлен.",
  "chat.sharedPage.panel.loading": "Загрузка страницы",

@@ -1,8 +1,8 @@
 diff --git a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-index e28647669e..6035c85b2f 100644
+index 78b3878dbc..962ad1018a 100644
 --- a/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
 +++ b/packages/ui/src/components/desktop/DesktopHostSwitcher.tsx
-@@ -222,8 +222,8 @@ export function DesktopHostSwitcherDialog({
+@@ -206,8 +206,8 @@ export function DesktopHostSwitcherDialog({
        ...h,
        url: normalizeHostUrl(h.url) || h.url,
      }));
@@ -13,7 +13,7 @@ index e28647669e..6035c85b2f 100644
  
    React.useEffect(() => {
      return subscribeRuntimeEndpointChanged(() => setRuntimeEndpointEpoch((epoch) => epoch + 1));
-@@ -231,8 +231,14 @@ export function DesktopHostSwitcherDialog({
+@@ -215,8 +215,14 @@ export function DesktopHostSwitcherDialog({
  
    const current = React.useMemo(() => {
      void runtimeEndpointEpoch;
@@ -31,10 +31,10 @@ index e28647669e..6035c85b2f 100644
      const id = defaultHostId || LOCAL_HOST_ID;
      return allHosts.find((h) => h.id === id)?.label ?? null;
 diff --git a/packages/ui/src/components/desktop/DesktopInstanceMenu.tsx b/packages/ui/src/components/desktop/DesktopInstanceMenu.tsx
-index 8d04151b06..88eba2b425 100644
+index 12d32d2b36..f3887ac264 100644
 --- a/packages/ui/src/components/desktop/DesktopInstanceMenu.tsx
 +++ b/packages/ui/src/components/desktop/DesktopInstanceMenu.tsx
-@@ -40,7 +40,7 @@ function DesktopInstanceMenuContent({ className }: Props): React.ReactNode {
+@@ -41,7 +41,7 @@ function DesktopInstanceMenuContent({ className }: Props): React.ReactNode {
    const { t } = useI18n();
    const shortcutOverrides = useUIStore((state) => state.shortcutOverrides);
    const [open, setOpen] = React.useState(false);
@@ -43,7 +43,7 @@ index 8d04151b06..88eba2b425 100644
    const [currentInstanceIsLocal, setCurrentInstanceIsLocal] = React.useState(true);
    const [remoteUpdateDialogOpen, setRemoteUpdateDialogOpen] = React.useState(false);
    const [remoteUpdateInfo, setRemoteUpdateInfo] = React.useState<UpdateInfo | null>(null);
-@@ -49,25 +49,29 @@ function DesktopInstanceMenuContent({ className }: Props): React.ReactNode {
+@@ -50,25 +50,29 @@ function DesktopInstanceMenuContent({ className }: Props): React.ReactNode {
  
    const refreshCurrentInstanceLabel = React.useCallback(async () => {
      if (isDesktopLocalOriginActive()) {
@@ -81,10 +81,10 @@ index 8d04151b06..88eba2b425 100644
    React.useEffect(() => {
      void refreshCurrentInstanceLabel();
 diff --git a/packages/ui/src/components/ui/CodeMirrorEditor.tsx b/packages/ui/src/components/ui/CodeMirrorEditor.tsx
-index e6f20c71c0..c42f86e7cf 100644
+index 645b74970a..fc3d182093 100644
 --- a/packages/ui/src/components/ui/CodeMirrorEditor.tsx
 +++ b/packages/ui/src/components/ui/CodeMirrorEditor.tsx
-@@ -14,32 +14,35 @@ import { searchPanelSpace } from '@/lib/codemirror/searchPanelSpace';
+@@ -15,32 +15,35 @@ import { changesToText } from '@/lib/codemirror/replaceText';
  import { createVimModeExtensions } from '@/lib/codemirror/vimModeExtension';
  import { cn } from '@/lib/utils';
  import { searchKeymapWithFindShortcut } from '@/lib/codemirror/findShortcut';
@@ -137,7 +137,7 @@ index e6f20c71c0..c42f86e7cf 100644
    }
  }
  
-@@ -588,7 +591,7 @@ export function CodeMirrorEditor({
+@@ -585,7 +588,7 @@ export function CodeMirrorEditor({
      if (searchOpen) {
        openSearchPanelCompat(view);
        requestAnimationFrame(() => {
@@ -282,7 +282,7 @@ index a395996f3e..edc4182f89 100644
    LOADERS[locale]()
      .then(({ copy }) => useCopyStore.setState((state) => ({ byLocale: { ...state.byLocale, [locale]: copy } })))
 diff --git a/packages/ui/src/lib/worktreeSessionCreator.ts b/packages/ui/src/lib/worktreeSessionCreator.ts
-index 17074f913e..9442440f8b 100644
+index 51004bc4e4..f5b904dcf8 100644
 --- a/packages/ui/src/lib/worktreeSessionCreator.ts
 +++ b/packages/ui/src/lib/worktreeSessionCreator.ts
 @@ -1,5 +1,6 @@
@@ -291,8 +291,8 @@ index 17074f913e..9442440f8b 100644
 +import { formatMessage, useI18nStore, type I18nKey, type I18nParams } from '@/lib/i18n';
  import { useSessionUIStore, type NewSessionDraftState } from '@/sync/session-ui-store';
  import { useProjectsStore } from '@/stores/useProjectsStore';
- import { useConfigStore } from '@/stores/useConfigStore';
-@@ -31,6 +32,9 @@ import { resolveProjectForDirectory } from '@/lib/projectResolution';
+ import { useDirectoryStore } from '@/stores/useDirectoryStore';
+@@ -30,6 +31,9 @@ import { resolveProjectForDirectory } from '@/lib/projectResolution';
  import { nodeIdOfLocation } from '@/lib/locations/location';
  import { createProjectIdFromPath } from '@/lib/projectId';
  
@@ -302,7 +302,7 @@ index 17074f913e..9442440f8b 100644
  const waitForWorktreeBootstrapIfEnabled = async (project: ProjectRef, directory: string): Promise<void> => {
    if (await getWorktreeSetupWaitEnabled(project)) {
      await waitForWorktreeBootstrap(directory);
-@@ -168,14 +172,19 @@ const createInstantWorktreeDraft = async (options?: {
+@@ -162,14 +166,19 @@ export const createWorktreeDraft = async (options?: { project?: ProjectRef }): P
  
    const activeProject = options?.project ?? useProjectsStore.getState().getActiveProject();
    if (!activeProject?.path) {
@@ -325,7 +325,7 @@ index 17074f913e..9442440f8b 100644
  
    isCreatingWorktreeSession = true;
  
-@@ -233,14 +242,14 @@ const createInstantWorktreeDraft = async (options?: {
+@@ -223,14 +232,14 @@ export const createWorktreeDraft = async (options?: { project?: ProjectRef }): P
  
      return metadata.path;
    } catch (error) {
@@ -342,16 +342,15 @@ index 17074f913e..9442440f8b 100644
        description: message,
      });
      return null;
-@@ -283,7 +292,7 @@ export async function createWorktreeSessionForNewBranch(
-     const start = startPoint?.trim() || 'HEAD';
-     const base = preferredBranchName?.trim();
+@@ -256,14 +265,14 @@ export async function createWorktreeSessionForNewBranch(
+   try {
+     const base = preferredBranchName.trim();
      if (!base) {
 -      throw new Error('Branch name is required');
 +      throw new Error(translateToast('session.newWorktree.error.branchNameRequired'));
      }
  
-     const kind = options?.kind ?? 'standard';
-@@ -292,7 +301,7 @@ export async function createWorktreeSessionForNewBranch(
+     const projectRef = nodeIdOfLocation(projectDirectory)
        ? { id: createProjectIdFromPath(projectDirectory), path: projectDirectory }
        : resolveProjectRef(projectDirectory);
      if (!projectRef) {
@@ -359,8 +358,8 @@ index 17074f913e..9442440f8b 100644
 +      throw new Error(translateToast('session.newWorktree.error.projectNotRegistered'));
      }
  
-     let isGitRepo = false;
-@@ -339,15 +348,15 @@ export async function createWorktreeSessionForNewBranch(
+     if (!await isGitRepository(projectRef.path)) return null;
+@@ -292,15 +301,15 @@ export async function createWorktreeSessionForNewBranch(
        const session = await sessionStore.createSession(undefined, startDirectory);
        if (!session) {
          await removeProjectWorktree(projectRef, metadata, { deleteLocalBranch: true }).catch(() => undefined);
@@ -380,10 +379,10 @@ index 17074f913e..9442440f8b 100644
      }
    } finally {
 diff --git a/packages/ui/src/sync/session-ui-store.ts b/packages/ui/src/sync/session-ui-store.ts
-index fb9310ea83..fcdc509e2a 100644
+index 120413be38..3507d6af05 100644
 --- a/packages/ui/src/sync/session-ui-store.ts
 +++ b/packages/ui/src/sync/session-ui-store.ts
-@@ -2109,11 +2109,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2085,11 +2085,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkFromMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")
@@ -401,7 +400,7 @@ index fb9310ea83..fcdc509e2a 100644
      }
    },
  
-@@ -2125,11 +2129,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
+@@ -2101,11 +2105,15 @@ export const useSessionUIStore = create<SessionUIState>()((set, get) => ({
        await forkAfterMessageAction(sessionId, messageId)
  
        const { toast } = await import("sonner")
@@ -450,7 +449,7 @@ index 2cde3bfa95..1ab3f263f3 100644
          revealWaitingPage(sessionID)
          openSessionFromToast(sessionID, directory)
 diff --git a/packages/vscode/src/webviewHtml.ts b/packages/vscode/src/webviewHtml.ts
-index ac3ff9dfc3..b1fc4d1286 100644
+index 2c530366d7..a40baa7e62 100644
 --- a/packages/vscode/src/webviewHtml.ts
 +++ b/packages/vscode/src/webviewHtml.ts
 @@ -241,6 +241,8 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
@@ -462,7 +461,7 @@ index ac3ff9dfc3..b1fc4d1286 100644
        }
  
        if (locale === 'fr') {
-@@ -265,6 +267,17 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
+@@ -255,6 +257,17 @@ export function getWebviewHtml(options: WebviewHtmlOptions): string {
            cliNotFound: 'OpenCode CLI bulunamadı. Lütfen önce kurun.',
          };
        }
@@ -478,5 +477,5 @@ index ac3ff9dfc3..b1fc4d1286 100644
 +        };
 +      }
        return {
-         startingApi: 'Starting OpenCode API…',
-         initializing: 'Initializing…',
+         connectionError: 'Connection error',
+         cliNotFound: 'OpenCode CLI not found. Please install it first.',

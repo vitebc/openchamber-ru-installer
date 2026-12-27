@@ -1,4 +1,6 @@
 {
  "opencode.proxy.unsupportedNode.title": "OpenCode не может использовать ваш прокси",
- "opencode.proxy.unsupportedNode.description": "HTTP_PROXY задан, но OpenCode работает на Node {version}, который отправляет запросы напрямую. Вызовы моделей, веб-запросы и удалённые MCP-серверы могут не работать. Node 22.21 или 24.5 и новее используют прокси."
+ "opencode.proxy.unsupportedNode.description": "HTTP_PROXY задан, но OpenCode работает на Node {version}, который отправляет запросы напрямую. Вызовы моделей, веб-запросы и удалённые MCP-серверы могут не работать. Node 22.21 или 24.5 и новее используют прокси.",
+ "opencode.watchLimit.title": "OpenCode не может следить за изменениями файлов",
+ "opencode.watchLimit.description": "На этой Linux-машине закончились свободные наблюдатели за файлами. Изменения веток, настроек и навыков не появятся до перезапуска OpenCode. Чтобы поднять лимит, выполните эту команду на той машине, затем перезапустите OpenCode: {command}"
 }

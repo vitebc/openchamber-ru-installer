@@ -54,7 +54,6 @@ const required = [
   'common.language.russian',
   'settings.routing.auto.title',
   'settings.webSearch.section.provider',
-  'settings.extensions.section.installed',
   'settings.integrations.linear.title',
   'usageStats.metric.cost',
   'chat.messageBody.forkDialog.toast.forked',
@@ -160,6 +159,9 @@ const required = [
   // v2.12.0
   'windowTransparencyFailure.title',
   'chat.chatInput.noProject',
+  // v2.12.1
+  'sessionAuth.error.otherMachine',
+  'walkthrough.outdated.title',
 ];
 const missing = required.filter((k) => !src.includes(k));
 if (missing.length) {

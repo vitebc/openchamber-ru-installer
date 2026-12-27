@@ -9,7 +9,6 @@
  "settings.extensions.request.noResponse": "Ответ HTTP не получен. Проверьте подключение к этой машине.",
  "settings.extensions.request.invalidResponse": "Неожиданный ответ сервера (HTTP {status}).",
  "settings.page.extensions.title": "Расширения",
- "settings.extensions.section.installed": "Установленные",
  "settings.extensions.empty": "Расширения не загружены.",
  "settings.extensions.unsupported": "Расширения работают в OpenChamber в вебе, на десктопе и на телефонах. VS Code их не загружает.",
  "settings.extensions.source.bundled": "Встроенное",

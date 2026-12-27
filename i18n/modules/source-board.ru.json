@@ -78,7 +78,6 @@
  "sourceBoard.reply.label": "Комментарий",
  "sourceBoard.reply.placeholder": "Оставьте комментарий",
  "sourceBoard.reply.comment": "Комментировать",
- "sourceBoard.reply.commentShortcut": "Комментировать ({shortcut})",
  "sourceBoard.reply.approve": "Одобрить",
  "sourceBoard.reply.requestChanges": "Запросить изменения",
  "sourceBoard.reply.requestChangesHint": "Напишите, что изменить, затем запросите изменения",

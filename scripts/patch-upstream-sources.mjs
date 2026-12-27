@@ -173,27 +173,14 @@ patchFile('intl.ts', (src, onFail) => {
 // ---- bootstrap.ts ----
 patchFile('bootstrap.ts', (src, onFail) => {
   const ruBlock = `const RU_MESSAGES: BootstrapMessages = {
-  startingApi: 'Запуск OpenCode API…',
-  initializing: 'Инициализация…',
-  connecting: 'Подключение…',
-  connected: 'Подключено!',
   connectionError: 'Ошибка подключения',
   disconnected: 'Отключено',
-  reconnecting: 'Повторное подключение…',
-  initialDataLoadFailed: 'OpenCode подключен, но не удалось загрузить начальные данные.',
-  cliNotFound: 'OpenCode CLI не найден. Пожалуйста, установите его.',
-  providersReady: '✓ Провайдеры',
-  providersLoading: '… Провайдеры',
-  agentsReady: '✓ Агенты',
-  agentsLoading: '… Агенты',
-  startingDevServer: (hostLabel) => \`Запуск dev-сервера webview (\${hostLabel})...\`,
-  waitingDevServer: (hostLabel, attempt) => \`Ожидание dev-сервера webview (\${hostLabel})... попытка \${attempt}\`,
-  loadingData: (providersText, agentsText) => \`Загрузка данных (\${providersText}, \${agentsText})…\`,
   startupLoadFailed: 'OpenChamber не загрузился',
   reload: 'Перезагрузить',
 };
 
 export const getBootstrapMessages = (locale: Locale): BootstrapMessages => {`;
+
   const marker = 'export const getBootstrapMessages = (locale: Locale): BootstrapMessages => {';
   src = replaceIfMissing(src, marker, ruBlock, 'RU_MESSAGES block', onFail);
   // BOOTSTRAP_MESSAGES: insert ru as the last entry before closing \n};.
@@ -330,7 +317,7 @@ function moduleBlockKeys(src, locale) {
   for (const k of enKeys) {
     if (!ruKeys.has(k)) gaps.push(`dict: ${k}`);
   }
-  const MODULE_FILES = ['linear-issue-picker', 'linear-panel', 'routing', 'plugin-panel', 'surface-panel', 'file-artifacts', 'usage-stats', 'websearch', 'first-party-integrations', 'guest-integrations', 'extensions.settings', 'isolated-spaces', 'providers', 'mcp-grid', 'plugins-grid', 'third-party-integrations', 'extension-catalog', 'reference-picker', 'session-menu-hints', 'environment', 'source-board', 'html-render', 'project-actions', 'project-knowledge', 'file-content-search', 'git-identity-editor', 'integrations-catalog', 'settings-layout', 'change-review', 'diff-find', 'file-editor-aids', 'overview', 'session-notices', 'session-warming', 'stacks', 'autocomplete-scope', 'guest-status-view', 'heap-snapshot', 'markdown-github', 'repository-discussions', 'session-references', 'sidebar-work', 'workflows', 'worktree-archive', 'console-budgets', 'document-toolbar', 'image-tool', 'snippets', 'agent-status', 'compaction-settings', 'secret-request', 'sidebar-sections', 'ui-blocks', 'update-dialog-canary', 'pr-review', 'extension-powers', 'openchamber-tool-output', 'opencode-tool-output', 'selection-approval', 'tooltips-chat', 'tooltips-diff', 'tooltips-files', 'tooltips-git', 'tooltips-panel', 'tooltips-terminal-browser', 'tooltips-tracker', 'tooltips-walkthrough', 'tooltips-workspace', 'usage-tool', 'about-release-notes', 'markdown-outline', 'memory-dreaming', 'omni-search', 'openchamber-tools-layout', 'settings-hints', 'update-check-errors', 'android-widgets', 'questions-in-chat', 'received-pages', 'share-pages', 'connection-heartbeat', 'mobile-app-settings', 'operator-children', 'subagents', 'lead', 'external-opencode-plugin', 'chat-exchange', 'context-window', 'integrate-conflict', 'session-cost', 'update-idle', 'browser-auth', 'connection-unavailable', 'diff-reviewed', 'custom-provider-prices', 'desktop-server-settings', 'enterprise-agent-policy', 'git-repositories', 'opencode-proxy', 'theme-package', 'workflow-webhooks', 'workflows-panel', 'part-load-failed', 'project-repository', 'usage-history', 'account-login', 'account-machines', 'account-pages', 'account-settings', 'account-storage', 'connect-link-headers', 'file-downloads', 'folder-gone', 'machine-delegation', 'machine-satellites', 'machine-update', 'machine-usage', 'machine-work', 'machines-in-window', 'machines-unified', 'mcp-apps', 'project-knowledge-settings', 'synced-items', 'usage-account-source', 'work-status-accounts', 'pending-steer', 'image-viewer', 'workflow-runs-settings', 'opencode-voice', 'pinned-row', 'scheduled-task-projects', 'session-title-model-settings', 'squad', 'tour', 'work-status-layout', 'window-transparency-failure'];
+  const MODULE_FILES = ['linear-issue-picker', 'linear-panel', 'routing', 'plugin-panel', 'surface-panel', 'file-artifacts', 'usage-stats', 'websearch', 'first-party-integrations', 'guest-integrations', 'extensions.settings', 'isolated-spaces', 'providers', 'mcp-grid', 'plugins-grid', 'third-party-integrations', 'extension-catalog', 'reference-picker', 'session-menu-hints', 'environment', 'source-board', 'html-render', 'project-actions', 'project-knowledge', 'file-content-search', 'git-identity-editor', 'integrations-catalog', 'settings-layout', 'change-review', 'diff-find', 'file-editor-aids', 'overview', 'session-notices', 'session-warming', 'stacks', 'autocomplete-scope', 'guest-status-view', 'heap-snapshot', 'markdown-github', 'repository-discussions', 'session-references', 'sidebar-work', 'workflows', 'worktree-archive', 'console-budgets', 'document-toolbar', 'image-tool', 'snippets', 'agent-status', 'compaction-settings', 'secret-request', 'sidebar-sections', 'ui-blocks', 'update-dialog-canary', 'pr-review', 'extension-powers', 'openchamber-tool-output', 'opencode-tool-output', 'selection-approval', 'tooltips-chat', 'tooltips-diff', 'tooltips-files', 'tooltips-git', 'tooltips-panel', 'tooltips-terminal-browser', 'tooltips-tracker', 'tooltips-walkthrough', 'tooltips-workspace', 'usage-tool', 'about-release-notes', 'markdown-outline', 'memory-dreaming', 'omni-search', 'openchamber-tools-layout', 'settings-hints', 'update-check-errors', 'android-widgets', 'questions-in-chat', 'received-pages', 'share-pages', 'connection-heartbeat', 'mobile-app-settings', 'operator-children', 'subagents', 'lead', 'external-opencode-plugin', 'chat-exchange', 'context-window', 'integrate-conflict', 'session-cost', 'update-idle', 'browser-auth', 'connection-unavailable', 'diff-reviewed', 'custom-provider-prices', 'desktop-server-settings', 'enterprise-agent-policy', 'git-repositories', 'opencode-proxy', 'theme-package', 'workflow-webhooks', 'workflows-panel', 'part-load-failed', 'project-repository', 'usage-history', 'account-login', 'account-machines', 'account-pages', 'account-settings', 'account-storage', 'connect-link-headers', 'file-downloads', 'folder-gone', 'machine-delegation', 'machine-satellites', 'machine-update', 'machine-usage', 'machine-work', 'machines-in-window', 'machines-unified', 'mcp-apps', 'project-knowledge-settings', 'synced-items', 'usage-account-source', 'work-status-accounts', 'pending-steer', 'image-viewer', 'workflow-runs-settings', 'opencode-voice', 'pinned-row', 'scheduled-task-projects', 'session-title-model-settings', 'squad', 'tour', 'work-status-layout', 'window-transparency-failure', 'sign-in-machine', 'walkthrough-outdated'];
   for (const mod of MODULE_FILES) {
     const dataFile = path.join(INSTALLER_ROOT, 'i18n', 'modules', `${mod}.ru.json`);
     if (!fs.existsSync(dataFile)) {
@@ -514,6 +501,8 @@ const RUSSIAN_PER_LOCALE = {
     'tour': 'tourI18n',
     'work-status-layout': 'workStatusLayoutI18n',
     'window-transparency-failure': 'windowTransparencyFailureI18n',
+    'sign-in-machine': 'signInMachineI18n',
+    'walkthrough-outdated': 'walkthroughOutdatedI18n',
   };
   const MESSAGES = path.join(I18N, 'messages');
   for (const mod of Object.keys(MODULES)) {
@@ -578,7 +567,7 @@ const RUSSIAN_PER_LOCALE = {
     { anchor: 'chat.messageBody.forkDialog.createWorktree', keys: {
       'chat.messageBody.forkDialog.toast.forked': { en: 'Forked from {title}', de: 'Abgezweigt von {title}', es: 'Ramificación creada a partir de {title}', fr: 'Fourche créée à partir de {title}', ja: '「{title}」からフォークしました', ko: '{title}에서 분기를 만들었습니다', pl: 'Utworzono odgałęzienie z {title}', 'pt-BR': 'Ramificação criada a partir de {title}', uk: 'Створено відгалуження від {title}', 'zh-CN': '已从“{title}”创建分支', 'zh-TW': '已從「{title}」建立分支', tr: '{title}’den fork oluşturuldu', ru: 'Создано ответвление от {title}', ar: 'تم التفرع من {title}', he: 'התפצל מ-{title}', nl: 'Geforkt van {title}', it: 'Biforcato da {title}', gl: 'Bifurcado desde {title}' },
       'chat.messageBody.forkDialog.toast.forkFailed': { en: 'Failed to fork session', de: 'Fehler beim Abzweigen der Sitzung', es: 'No se pudo ramificar la sesión', fr: 'Échec de la création de la fourche', ja: 'セッションのフォークに失敗しました', ko: '세션 분기에 실패했습니다', pl: 'Nie udało się utworzyć odgałęzienia sesji', 'pt-BR': 'Falha ao ramificar a sessão', uk: 'Не вдалося створити відгалуження сесії', 'zh-CN': '创建会话分支失败', 'zh-TW': '建立工作階段分支失敗', tr: 'Oturum fork’lanamadı', ru: 'Не удалось создать ответвление сессии', ar: 'تعذر تفريع الجلسة', he: 'יצירת ההסתעפות נכשלה', nl: 'Sessie forken mislukt', it: 'Impossibile biforcare la sessione', gl: 'Non foi posible bifurcar a sesión' } } },
-    { anchor: 'chat.permissionToast.permissionFallback', keys: {
+    { anchor: 'chat.toast.opencodeRestartInterrupted.openSession', keys: {
       'chat.permissionToast.respondFailed': { en: 'Failed to respond to permission request', de: 'Antwort auf die Berechtigungsanfrage fehlgeschlagen', es: 'No se pudo responder a la solicitud de permiso', fr: 'Échec de la réponse à la demande d’autorisation', ja: '権限リクエストへの応答に失敗しました', ko: '권한 요청에 응답하지 못했습니다', pl: 'Nie udało się odpowiedzieć na żądanie uprawnień', 'pt-BR': 'Falha ao responder à solicitação de permissão', uk: 'Не вдалося відповісти на запит дозволу', 'zh-CN': '未能响应权限请求', 'zh-TW': '未能回應權限請求', tr: 'İzin isteğine yanıt verilemedi', ru: 'Не удалось ответить на запрос разрешения', ar: 'تعذرت الاستجابة لطلب الإذن', he: 'התגובה לבקשת ההרשאה נכשלה', nl: 'Reageren op toestemmingsverzoek mislukt', it: 'Impossibile rispondere alla richiesta di autorizzazione', gl: 'Non foi posible responder á solicitude de permiso' } } },
     { anchor: 'openCodeStatusDialog.toast.copyFailed', keys: {
       'openCodeStatusDialog.toast.collectFailed': { en: 'Failed to collect OpenCode status', de: 'Fehler beim Erfassen des OpenCode-Status', es: 'No se pudo recopilar el estado de OpenCode', fr: 'Échec de la collecte du statut OpenCode', ja: 'OpenCodeのステータスの取得に失敗しました', ko: 'OpenCode 상태를 수집하지 못했습니다', pl: 'Nie udało się pobrać statusu OpenCode', 'pt-BR': 'Falha ao coletar o status do OpenCode', uk: 'Не вдалося отримати статус OpenCode', 'zh-CN': '未能收集OpenCode状态', 'zh-TW': '未能收集OpenCode狀態', tr: 'OpenCode durumu alınamadı', ru: 'Не удалось получить статус OpenCode', ar: 'تعذر جمع حالة OpenCode', he: 'איסוף הסטטוס של OpenCode נכשל', nl: 'OpenCode-status ophalen mislukt', it: 'Impossibile raccogliere lo stato di OpenCode', gl: 'Non foi posible recompilar o estado de OpenCode' } } },

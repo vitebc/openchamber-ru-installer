@@ -1,0 +1,3 @@
+{
+ "sessionAuth.error.otherMachine": "По этому адресу ответила «{answering}», а не «{expected}», поэтому вы вошли на «{answering}». Откройте «{answering}» или переподключите «{expected}» и войдите снова."
+}

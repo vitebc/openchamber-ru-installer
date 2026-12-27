@@ -2,7 +2,6 @@
  "chat.workStatus.sections.extensionBadge": "Расширение",
  "chat.chatInput.toast.guestHasNoPanel": "Это расширение работает без панели.",
  "header.mainSurface.backToChat": "Назад в чат",
- "sessions.sidebar.header.actions.extensionPages": "Страницы расширений",
  "contextRail.surface.plugin": "Панель",
  "contextRail.surface.plugin.description": "Установленная панель",
  "contextPanel.plugin.loadFailed": "Не удалось загрузить эту панель.",
