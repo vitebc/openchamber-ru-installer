@@ -39,8 +39,15 @@ download_patcher() {
 }
 
 is_assets_dir() {
-  local d="$1"
-  [ -d "$d" ] && ls "$d"/useAppFontEffects-*.js >/dev/null 2>&1
+  local d="$1" f
+  [ -d "$d" ] || return 1
+  # Chunk names changed across releases: v2.12+ uses store-*.js / main-*.js,
+  # v2.x used katex.min-*.js (or index-*.js), older builds useAppFontEffects-*.js.
+  for f in "$d"/useAppFontEffects-*.js "$d"/katex.min-*.js "$d"/store-*.js "$d"/main-*.js "$d"/index-*.js; do
+    [ -e "$f" ] && return 0
+  done
+  # Fallback: any locale dictionary chunk carries the language-label key.
+  grep -lq '"common.language.japanese"' "$d"/*.js 2>/dev/null
 }
 
 find_assets_dir() {

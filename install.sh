@@ -39,18 +39,29 @@ download_patcher() {
 }
 
 is_assets() {
-  local d="$1"
-  [ -d "$d" ] && ls "$d"/useAppFontEffects-*.js >/dev/null 2>&1
+  local d="$1" f
+  [ -d "$d" ] || return 1
+  # Chunk names changed across releases: v2.12+ uses store-*.js / main-*.js,
+  # v2.x used katex.min-*.js (or index-*.js), older builds useAppFontEffects-*.js.
+  for f in "$d"/useAppFontEffects-*.js "$d"/katex.min-*.js "$d"/store-*.js "$d"/main-*.js "$d"/index-*.js; do
+    [ -e "$f" ] && return 0
+  done
+  # Fallback: any locale dictionary chunk carries the language-label key.
+  grep -lq '"common.language.japanese"' "$d"/*.js 2>/dev/null
 }
 
 detect_assets() {
   local cand root
   # Статические пути веб/CLI-установок (npm/bun глобальные, локальные node_modules).
   for cand in \
+    "${HOME}"/.nvm/versions/node/*/lib/node_modules/@openchamber/web/dist/assets \
+    "${HOME}"/.nvm/versions/node/*/lib/node_modules/openchamber/dist/assets \
     "${HOME}/.bun/install/global/node_modules/@openchamber/web/dist/assets" \
     "${HOME}/.bun/install/global/node_modules/openchamber/dist/assets" \
     "/usr/local/lib/node_modules/@openchamber/web/dist/assets" \
     "/usr/lib/node_modules/@openchamber/web/dist/assets" \
+    "/opt/homebrew/lib/node_modules/@openchamber/web/dist/assets" \
+    "/opt/homebrew/lib/node_modules/openchamber/dist/assets" \
     "/usr/local/lib/node_modules/openchamber/dist/assets" \
     "/usr/lib/node_modules/openchamber/dist/assets" \
     "${PWD}/node_modules/@openchamber/web/dist/assets" \

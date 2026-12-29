@@ -54,6 +54,8 @@ function Find-Assets {
     if ((Test-Path $p) -and (
       (Get-ChildItem "$p\useAppFontEffects-*.js" -ErrorAction SilentlyContinue) -or
       (Get-ChildItem "$p\katex.min-*.js" -ErrorAction SilentlyContinue) -or
+      (Get-ChildItem "$p\store-*.js" -ErrorAction SilentlyContinue) -or
+      (Get-ChildItem "$p\main-*.js" -ErrorAction SilentlyContinue) -or
       (Get-ChildItem "$p\index-*.js" -ErrorAction SilentlyContinue)
     )) {
       return $p
